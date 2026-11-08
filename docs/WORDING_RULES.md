@@ -1,0 +1,72 @@
+# Wording rules for the paper and slides
+
+These came out of several rounds of checking (including an outside audit). If a sentence in the paper or slides
+breaks one of these, fix the sentence, not the rule.
+
+## The headline
+
+| Say | Don't say |
+|---|---|
+| "Random Forest had the **lowest WAPE** overall: about 8% less error than 'same as last month' in 2025, on both Databricks and the lab cluster." | "Random Forest was the best model." (It is not best by RMSE in FedEx 2025, all-LAX 2026 or UPS 2026.) |
+| "UPS 2025: about 15-18% better than last month." (15.1% cluster, 17.6% Databricks) | One exact UPS number as if it were fixed. |
+| "RF beat 'last month' in the aggregate comparisons." | "RF wins on every route / every month." |
+| "WAPE 0.10 = the total miss was 10% of the total pounds." | "90% accurate." |
+| "R2 of 0.94 is normal here: 'last month' alone gets ~0.94, because big routes stay big." | "R2 0.94 means the model is 94% accurate." |
+
+## What the forecast is
+
+- Monthly forecasts only. **No claims about nightly, per-flight, per-shift or per-can load planning.**
+- Say: "measures historical forecasting performance assuming timely access to last month's data; not a live
+  forecasting service." (BTS publishes months late; a carrier wouldn't see competitors' numbers.)
+- One-month-ahead forecasts made each month. Not 30 months predicted in advance.
+- 2025 is a "chronological backtest we looked at across runs", not an "untouched test".
+- Error reductions are **forecast error**, not freight or money saved.
+
+## Seeds
+
+- RF and GBT are scored **per seed, then the scores are averaged**. An average of the 3 seeds' predictions is a
+  different model (an ensemble) and appears only as a picture in notebook 08.
+- A seed range is not a significance test.
+
+## UPS LAX -> SDF case study
+
+| Say | Don't say |
+|---|---|
+| "Mail accounts for about three-quarters of the 2024-25 growth." | "The USPS contract caused the growth." |
+| "Mail jumped the month UPS won the USPS contract (Apr 2024)." | "The USPS contract caused RF's 2024 misses." |
+| "RF lagged the 2024 climb; one hypothesis is it had no history of a new mail stream on this route." | That hypothesis stated as fact. |
+| "Fuller by weight" (~70% -> ~92%). | "Planes leave full" / anything about container positions or space. |
+| "Majority of RF runs beat last month in X of Y months." (a count of wins) | Treating that count as the size of the improvement. |
+
+SDF's error will differ from the all-LAX error because the routes differ. What must match is the scoring method.
+
+## Ramp knowledge and coworkers
+
+- Coworker checks are "**consistent in scale**". Monthly averages cannot confirm particular flights, shifts or can
+  fullness.
+- **Do not use "arrivals per weekday"** (it divided by an assumed 21.7 weekdays). Use **monthly arrivals**. Weekend
+  operations can be mentioned as ramp context, not as a computed number.
+- "Planning equivalents" (lbs / 2,000-3,000) are weight scenarios, not can counts, staffing or labor units.
+
+## Cost (notebook 06)
+
+- Cost per flight / per lb = **estimated allocation** from Form 41 fleet averages, not the observed bill for a flight.
+- "Unused weight capacity" is not empty space, and its cost is not lost revenue.
+- Cost-weighted miss is not savings.
+- The UPS 2024 Q2 hours fix is an analyst adjustment, not an official BTS correction.
+
+## Why the other models lost
+
+- Why the other 4 models did worse on LAX-only data is a **hypothesis** (fewer examples per category, deep trees
+  fitting noise). Not tested.
+
+## Platforms
+
+- Cluster vs Databricks run time is **not a speed contest** (the Databricks notebook also ran CV/TVS and permutation).
+- "default parallelism: 2" is a Spark setting, not 2 machines.
+- CrossValidator / TrainValidationSplit are demonstrations of Spark's tuning tools, not forward-forecast validation.
+
+## Out of scope (don't present as done)
+
+- Rolling backtest across 2010-2023 = future work.
+- Network-wide training of all 5 models for the LAX design = not run, not planned.

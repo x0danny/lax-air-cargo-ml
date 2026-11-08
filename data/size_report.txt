@@ -1,0 +1,38 @@
+T-100 size report, Tue Oct 13 08:06:19 PDT 2026
+
+TABLE                  FILE                                       MB         ROWS    FIRST     LAST  COLS
+domestic_segment       db28seg.dd.wac.1990.2000.asc            254.8      1937602   199001   200012    28
+domestic_segment       db28seg.dd.wac.2001.2010.asc            428.1      3432318   200101   201012    28
+domestic_segment       db28seg.dd.wac.2011.2020.asc            446.6      3585372   201101   202012    28
+domestic_segment       db28seg.dd.wac.2021.2022.asc             98.2       787391   202101   202212    28
+domestic_segment       db28seg.dd.wac.202301.202312.asc         52.7       422513   202301   202312    28
+domestic_segment       db28seg.dd.wac.202401.202412.asc         54.6       437315   202401   202412    28
+domestic_segment       db28seg.dd.wac.202501.202512.asc         56.7       454471   202501   202512    28
+domestic_segment       db28seg.dd.wac.202507.202606.asc         57.4       460197   202507   202606    28
+domestic_market        db28mkt.dd.wac.1990.2000.asc            147.4      1535877   199001   200012    19
+domestic_market        db28mkt.dd.wac.2001.2010.asc            231.3      2492434   200101   201012    19
+domestic_market        db28mkt.dd.wac.2011.2020.asc            228.7      2474854   201101   202012    19
+domestic_market        db28mkt.dd.wac.2021.2022.asc             45.9       494707   202101   202212    19
+domestic_market        db28mkt.dd.wac.202301.202312.asc         23.6       254382   202301   202312    19
+domestic_market        db28mkt.dd.wac.202401.202412.asc         22.9       247078   202401   202412    19
+domestic_market        db28mkt.dd.wac.202501.202512.asc         23.3       251870   202501   202512    19
+domestic_market        db28mkt.dd.wac.202507.202606.asc         23.7       256053   202507   202606    19
+international_segment  db28seg.fd.wac.1990.2000.asc             88.5       681745   199001   200012    28
+international_segment  db28seg.fd.wac.2001.2010.asc             99.1       751745   200101   201012    28
+international_segment  db28seg.fd.wac.2011.2020.asc            110.6       840314   201101   202012    28
+international_segment  db28seg.fd.wac.2021.2022.asc             23.4       178485   202101   202212    28
+international_segment  db28seg.fd.wac.202301.202312.asc         13.7       104318   202301   202312    28
+international_segment  db28seg.fd.wac.202401.202412.asc         14.6       111318   202401   202412    28
+international_segment  db28seg.fd.wac.202501.202512.asc         15.0       114454   202501   202512    28
+international_segment  db28seg.fd.wac.202507.202606.asc         15.0       114143   202507   202606    28
+
+TABLE                  FILES        GB      RAW ROWS    CLEAN ROWS    FIRST     LAST  MONTHS MISSING / REPEATED
+international_segment      8     0.380       2896522       2840270   199001   202606  missing 0, repeated 6
+domestic_segment           8     1.449      11517179      11285548   199001   202606  missing 0, repeated 6
+domestic_market            8     0.747       8007255       7878931   199001   202606  missing 0, repeated 6
+
+TOTAL FILES:        24 of 24
+TOTAL SIZE:         2.576 GB  (2.399 GiB, 2575993191 bytes)
+TOTAL RAW ROWS:     22420956
+TOTAL CLEAN ROWS:   22004749   (each month counted once)
+CLEARS 2 GB:        YES, by both ways of counting a GB

@@ -1,0 +1,42 @@
+# Rubric checklist (as of Nov 7, 2026)
+
+For Edward and Soliman (paper + slides). "Where" points to what to cite or screenshot.
+
+## Build: done
+
+| Rubric item | Status | Where |
+|---|---|---|
+| Dataset over 2 GB | Done: 2.576 GB, 24 files, 22.0M clean rows | `data/size_report.txt`, `data/README.md` |
+| PySpark data engineering | Done | notebooks 01, 02 |
+| 4+ Spark ML algorithms | Done: 5 (LR, GLR Poisson, DT, RF, GBT) | notebook 03e; `results/03e_main_models.md` |
+| Comparison tables | Done | `results/03e_main_models.md`, `results/09_spark_submit.md` |
+| RMSE / R2 / other metrics | Done: WAPE, RMSE, MAE, R2 | 03e and cluster `model_scores.csv` |
+| Computing time | Done | `results/03e_main_models.md` (Databricks), `results/09_spark_submit.md` (cluster) |
+| CrossValidator + TrainValidationSplit | Done (Spark's built-in tools) | notebooks 03c (national RF) and 03e Step 6 (LAX RF) |
+| Permutation feature importance | Done | 03c (national), 03e Step 7 (LAX); `results/03e_main_models.md` |
+| H/W and S/W specs | Done | `results/09_spark_submit.md` specs table. Databricks Serverless doesn't expose node type / worker count. |
+| spark-submit on the lab cluster (YARN, HDFS) | Done Nov 7 | `spark_submit/`, `scripts/lax_models_submit.py` |
+| GitHub: markdown, ipynb, data directions | Done | this repo (`notebooks/*.ipynb`, `README.md`, `data/README.md`) |
+
+## Still to do (team)
+
+| Item | Owner | Notes |
+|---|---|---|
+| Term paper, 4-5 pages | Edward / Soliman | Needs **3 related-work papers** (missing = -30 points). Use `results/` and follow `docs/WORDING_RULES.md`. |
+| Slides | Edward / Soliman | **28 pt** minimum font. Needs a **data URL slide** (BTS links in `data/README.md`) and a specs slide. |
+| Tutorial markdown | Team | The "How to rerun" section of `README.md` may count; confirm with Dr. Woo whether a separate tutorial file is expected. |
+| Add paper + slides to this repo | Team | Suggested: `paper/` and `slides/` folders. |
+| Instructor topic approval | Daniel | Confirm Dr. Woo's approval is on record (he approved the UPS/FedEx LAX focus). |
+
+## Suggested slide order (from the results)
+
+1. Question + why it matters (UPS LAX ramp)
+2. Data: BTS T-100, 2.58 GB, URL slide
+3. Pipeline: Databricks 01-03e -> 09 export -> spark-submit on YARN/HDFS
+4. Target + time split + baselines ("same as last month" is the bar)
+5. Main results table (03e) + "lowest WAPE, not best on every measure"
+6. What RF learned: permutation importance (season + same month last year)
+7. UPS LAX -> SDF case study: the route table, then the forecast chart
+8. Cost per lb and unused capacity (estimates)
+9. Cluster reproduction table + specs
+10. Limits

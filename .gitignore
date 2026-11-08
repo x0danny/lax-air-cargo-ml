@@ -1,0 +1,13 @@
+# raw BTS data is too big for git (2.58 GB) - see data/README.md
+*.asc
+*.asc.gz
+*.zip
+raw/
+zips/
+unzipped/
+
+# local junk
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
+opensky_out/
