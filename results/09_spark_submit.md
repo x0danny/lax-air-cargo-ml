@@ -45,10 +45,12 @@ Train 6,441 (UPS 1,323 / FedEx 5,118, 242 routes); scoring 323 / 354 / 150. 2025
 | same as last month | 0.1128 | 0.1128 | 0.1059 | 0.1059 |
 | 12-month average | 0.1537 | 0.1537 | 0.0866 | 0.0866 |
 
-- **Decision Tree and Linear Regression have no randomness and match to 4 decimals**: good evidence the cluster ran the
-  same pipeline.
-- RF is within 0.001. GBT and GLR move a bit more. **Likely** causes (not tested): random subsampling / partitioning and
-  solver differences between Spark 3.5 and 4.2.
+- **Decision Tree and Linear Regression have no randomness and match to 4 decimals.** That is consistent with the cluster
+  running the same pipeline on the same rows. It does **not** prove identical execution.
+- RF is within 0.001. GBT and GLR differ more. **The causes were not isolated.** Possible causes include random
+  subsampling / partitioning and solver differences between Spark 3.5 and 4.2, but none of these was tested.
+- Safe summary: "The job ran successfully on YARN, the reported data checks matched, and the forecasting results were
+  broadly similar to Databricks." Don't say "same answers" or "identical".
 
 ## By carrier: Random Forest vs "same as last month"
 
@@ -67,7 +69,7 @@ Train 6,441 (UPS 1,323 / FedEx 5,118, 242 routes); scoring 323 / 354 / 150. 2025
 | All LAX 2026 | RF 8.23% | 12-month avg 281.9k vs RF 316.4k |
 | UPS 2026 | 12-month avg 8.54% vs RF 8.73% | 12-month avg 194.0k vs RF 232.5k |
 
-WAPE = total pounds missed / total pounds. RMSE punishes big single misses more. RF's typical miss is smaller, but in
+WAPE = total absolute forecast error / total actual pounds. RMSE punishes big single misses more. RF's typical miss is smaller, but in
 some periods it makes a few bigger misses than the simple methods.
 
 ## Wording

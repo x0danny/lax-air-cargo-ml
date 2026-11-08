@@ -16,8 +16,8 @@ Edward Salame, Soliman Wahab, Daniel Ramirez
 | **What we predict** | Next month's cargo weight (freight + mail, lbs) for each UPS (5X) and FedEx (FX) route touching LAX, all-cargo flights only (service classes G/P) |
 | **Models (Spark ML)** | Linear Regression, Generalized Linear Regression (Poisson), Decision Tree, Random Forest, Gradient-Boosted Trees |
 | **Bar to beat** | 3 simple baselines: same as last month, 12-month average, same month last year |
-| **Main result** | **Random Forest had the lowest WAPE: about 8% less error than "same as last month" in 2025**, on Databricks and on the lab cluster. The other 4 models did *worse* than "last month" in 2025. |
-| **Case study** | UPS LAX -> Louisville (SDF): the route went from ~2M to 6-7M lbs/month; mail was ~3/4 of the 2024-25 growth. RF lost during the 2024 climb, then beat "last month" by 23.1% in 2025. |
+| **Main result** | **Random Forest had the lowest WAPE: about 8% less error than "same as last month" in the 2025 exploratory backtest**, on Databricks and on the lab cluster. The other 4 models did *worse* than "last month" in 2025. |
+| **Case study** | UPS LAX -> Louisville (SDF): the route went from ~2M to 6-7M lbs/month; mail was ~3/4 of the 2024-25 growth. RF did worse than "last month" over 2024 as a whole (including every month Apr-Oct), then beat it by 23.1% over 2025. |
 | **Platforms** | Databricks Free Edition (Spark 4.2.0) for data engineering + models; the CIS 5560 lab cluster (`spark-submit`, YARN, HDFS, Spark 3.5.6) to reproduce the models |
 
 Detailed results: [`results/`](results/). Words we can and can't use: [`docs/WORDING_RULES.md`](docs/WORDING_RULES.md).
@@ -32,29 +32,39 @@ BTS website (24 zip files, browser download)
    v
 Databricks Volume /Volumes/workspace/default/t100_raw/
    |  01_ingest_clean      22.4M raw rows -> 22.0M clean rows (overlap months de-duplicated)
-   |  02_features_labels   route-month rows, next-month label, clues, baselines, time split -> 1.16M rows
+   |  02_features_labels   route-month rows, next-month label, clues, baselines, time split
+   |                       -> 1,160,994 prepared rows across ALL splits (not all are training rows)
    |  03_models_national   5 models on all U.S. routes (appendix result + prepares t100_model_prepped)
    |  03e_lax_only_models  ** MAIN: 5 models trained on 6,441 UPS+FedEx LAX route-months **
-   |  03c_cv_tvs_permutation  CrossValidator, TrainValidationSplit, permutation importance (rubric)
-   |  06_form41_cost       Form 41 cost per airborne hour -> $/lb, unused capacity
+   |                       + CrossValidator, TrainValidationSplit, permutation importance on the LAX RF
+   |  06_form41_cost       Form 41 cost per airborne hour -> estimated $/lb, unused capacity
    |  08_lax_sdf_walkthrough  ** UPS LAX -> SDF month by month **
    |  09_export_lax_rows   exports the 7,268 LAX rows -> data/lax_rows.parquet
    v
 Lab cluster (HDFS /user/<you>/t100/)
    |  spark-submit --master yarn scripts/lax_models_submit.py   (2.4 min)
    v
-spark_submit/  run.log, model_scores.csv, predictions.csv  (same answers as Databricks)
+spark_submit/  run.log, model_scores.csv, predictions.csv
+               (data checks match Databricks; scores close, not identical)
 ```
 
 **One row in the model** = one carrier x origin x destination x month (e.g. *UPS, LAX -> SDF, March 2024*).
-Its **label** is the next month's freight + mail (April 2024). All its clues come from March 2024 or earlier.
+Its **label** is the next month's freight + mail (April 2024). All its clues describe March 2024 or earlier.
+We assume those month-end numbers were in hand when forecasting. In reality BTS publishes them months later, so
+this is a backtest, not something a planner could have run live.
+
+The data is **monthly totals** (one row = all of a carrier's flights on a route in a month, by aircraft type), not
+individual flight records. The domestic **market** table is BTS's on-flight market (where cargo was loaded and
+unloaded under one flight number). It does not show a package's full journey or final destination.
 
 ---
 
 ## Main results (UPS + FedEx LAX, notebook 03e, Databricks)
 
-WAPE = total pounds missed / total pounds actually flown. **Lower is better.** It is *not* "% accuracy".
-`(+8.0%)` = 8.0% less error than "same as last month". Random Forest and GBT = average of 3 seeds, each scored separately.
+WAPE = total **absolute** forecast error (sum of |forecast - actual|, so over- and under-predictions don't cancel) /
+total actual pounds. **Lower is better.** It is *not* "% accuracy". `(+8.0%)` = 8.0% less error than "same as last
+month". Random Forest and GBT = average of 3 seeds, each scored separately. **2025 is an exploratory backtest**: we
+looked at it many times while building, so it is not an untouched test.
 
 | Model | 2025 both | 2025 UPS | 2025 FedEx | 2026 H1 both | 2026 H1 UPS | 2026 H1 FedEx |
 |---|---|---|---|---|---|---|
@@ -80,7 +90,7 @@ FedEx 2025 and the 12-month average wins all-LAX 2026 and UPS 2026. See [`result
 | Folder | What's in it |
 |---|---|
 | [`notebooks/`](notebooks/) | The notebooks in the presentation. Each one comes two ways: `.py` (Databricks source; import this into Databricks) and `.ipynb` (same code; easy to read on GitHub). |
-| [`notebooks/appendix/`](notebooks/appendix/) | Supporting / older work: 03b July 2026 check, 03d training-pool test, 04 national case study, 05 business insights (not run, not presented), 07 route-activity classifier (not presented). |
+| [`notebooks/appendix/`](notebooks/appendix/) | Supporting / older work: 03b July 2026 check, **03c CV/TVS/permutation on the national RF** (not the LAX model; label it "national" if shown), 03d training-pool test, 04 national case study, 05 business insights (not run, not presented), 07 route-activity classifier (not presented). |
 | [`scripts/`](scripts/) | `t100_setup.sh` (sort + measure raw files), `t100_all.sh` (download attempt + unzip + measure), `lax_models_submit.py` (the spark-submit job), `databricks_to_ipynb.py` (rebuilds the .ipynb files). |
 | [`spark_submit/`](spark_submit/) | Evidence from the lab cluster run: `run.log`, `model_scores_csv/`, `predictions_csv/`. |
 | [`data/`](data/) | `lax_rows.parquet` (the 7,268 model-ready LAX rows, 1.8 MB), `size_report.txt`, and [download directions](data/README.md). Raw BTS data is **not** committed (2.58 GB). |
@@ -103,18 +113,17 @@ FedEx 2025 and the 12-month average wins all-LAX 2026 and UPS 2026. See [`result
 | Order | Notebook | Saves |
 |---|---|---|
 | 1 | `01_ingest_clean` | `t100_segment`, `t100_market` |
-| 2 | `02_features_labels` | `t100_route_month`, `t100_model_rows` (1,160,994 rows), `t100_baseline_scores` |
+| 2 | `02_features_labels` | `t100_route_month`, `t100_model_rows` (1,160,994 rows, all splits), `t100_baseline_scores` |
 | 3 | `03_models_national` | `t100_model_prepped` (needed by every notebook after this), national results |
-| 4 | `03e_lax_only_models` | **main results**: `t100_lax_rows`, `t100_lax_predictions`, `t100_lax_model_scores` (15-30 min) |
-| 5 | `03c_cv_tvs_permutation` | CV / TVS / permutation importance on the national RF |
-| 6 | `06_form41_cost` | cost tables; needs the Form 41 files (see `data/README.md`) |
-| 7 | `08_lax_sdf_walkthrough` | SDF month table + chart (no training) |
-| 8 | `09_export_lax_rows` | `lax_rows.parquet` for the cluster |
+| 4 | `03e_lax_only_models` | **main results**: `t100_lax_rows`, `t100_lax_predictions`, `t100_lax_model_scores`, plus CV/TVS (Step 6) and permutation importance (Step 7) on the LAX RF (15-30 min) |
+| 5 | `06_form41_cost` | cost tables; needs the Form 41 files (see `data/README.md`) |
+| 6 | `08_lax_sdf_walkthrough` | SDF month table + chart (no training) |
+| 7 | `09_export_lax_rows` | `lax_rows.parquet` for the cluster |
 
-Notebook 03e also runs its own CrossValidator / TrainValidationSplit and permutation importance on the LAX models.
+Optional: `appendix/03c_cv_tvs_permutation_national` runs the same tools on the **national** RF.
 
 Free Edition notes: Serverless has no `.cache()` (notebooks save and re-read tables instead); Spark's CV/TVS need
-`SPARKML_TEMP_DFS_PATH` set to a Volume folder (03c and 03e do this).
+`SPARKML_TEMP_DFS_PATH` set to a Volume folder (03e and appendix 03c do this).
 
 ### B. Reproduce the models on the lab cluster (spark-submit)
 
@@ -136,8 +145,9 @@ hdfs dfs -get t100/out/model_scores_csv t100/out/predictions_csv .
 Add `--tune` to redo 03e's whole grid search on the cluster (slower). The script stops if the data check fails
 (2025 "last month" WAPE must be 0.1128, the same as Databricks).
 
-**What the Nov 7 run showed:** Spark 3.5.6, Python 3.6.8, YARN, 2.4 minutes. Data checks exact; Decision Tree and Linear
-Regression match Databricks to 4 decimals; Random Forest 0.1035 vs 0.1038. Details:
+**What the Nov 7 run showed:** the job ran successfully on YARN (Spark 3.5.6, Python 3.6.8, 2.4 minutes). The reported
+data checks match Databricks, and results are broadly similar: Decision Tree and Linear Regression match to 4 decimals,
+Random Forest 0.1035 vs 0.1038, GBT and GLR differ more. The causes of the differences were not isolated. Details:
 [`results/09_spark_submit.md`](results/09_spark_submit.md).
 
 ---
@@ -147,7 +157,7 @@ Regression match Databricks to 4 decimals; Random Forest 0.1035 vs 0.1038. Detai
 - **Backtest, not a live tool.** Each forecast assumes last month's numbers were already in hand. BTS actually publishes
   months later, and a carrier would not see its competitors' numbers.
 - **Monthly totals only.** Nothing here can speak to a single flight, shift, can or night of loading.
-- **2025 was looked at many times** while building the project, so it is a backtest, not an untouched exam.
+- **2025 is an exploratory backtest**: it was looked at many times while building the project, not an untouched test.
 - **Only routes that flew the month before can be forecast.** Brand-new and restarting routes were 0.75% of UPS+FedEx
   LAX weight in 2025.
 - **Small slices.** 2025 has 128 UPS and 226 FedEx route-months. Per-carrier numbers are hints, not proof.

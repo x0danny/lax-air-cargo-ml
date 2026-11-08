@@ -9,7 +9,7 @@ Code: [`notebooks/03e_lax_only_models.py`](../notebooks/03e_lax_only_models.py).
 |---|---|
 | Training rows | **6,441** UPS + FedEx route-months touching LAX, label months Oct 2003 - Dec 2023 (UPS 1,323 / FedEx 5,118; 242 routes) |
 | Settings picked on | 2024 (323 route-months), lowest WAPE |
-| Test | 2025 (354 route-months: UPS 128 / FedEx 226) |
+| Test | 2025 (354 route-months: UPS 128 / FedEx 226). **Exploratory backtest**: we looked at it many times while building, so it is not untouched. |
 | Later check | Jan - Jun 2026 (150 route-months) |
 | Target | Next month's freight + mail, lbs, service classes G/P. Same number for actuals, models and baselines. |
 | Seeds | Random Forest and GBT fit with seeds 42, 1, 2. **Each seed is scored on its own, then the 3 scores are averaged.** (Averaging the predictions first would be a different model, an ensemble.) |
@@ -77,15 +77,19 @@ Unshuffled: WAPE 0.1018 both / UPS 0.1116 / FedEx 0.0987, RMSE 312.0k.
 | Last month (`wt_lag1`) | +0.0019 | 1.8% | +0.0064 | +0.0005 |
 | Origin airport | +0.0015 | 1.5% | | |
 
-Everything else <= 0.0013 (noise level with 354 rows). **Reading:** the LAX RF mainly learned the **seasonal pattern**:
-which month it is, and what the route carried that month last year. UPS leans on "same month last year" about 4x
-more than FedEx. (Last month's weight is also the starting point the change is added to, and that copy is not
+Everything else <= 0.0013 (noise level with 354 rows). **Reading:** shuffling the two seasonal clues (which month it is,
+and what the route carried that month last year) hurt the 2025 forecast most. That suggests the LAX RF **relies heavily
+on seasonal information**. It is a plausible explanation, not a full account of what the model learned (one shuffle per
+clue, overlapping clues can hide each other, 354 rows). Shuffling "same month last year" hurt UPS about 4x more than FedEx. (Last month's weight is also the starting point the change is added to, and that copy is not
 shuffled, which is why `wt_lag1` looks small.)
 
 Built-in tree importance disagrees (`carrier_wt_lag1` ranks #3 there but ~0 in permutation). We report permutation as
 the more trustworthy one: built-in importance favors clues the trees split on often, even if shuffling them doesn't hurt.
 
-## Lab tools (rubric): CrossValidator and TrainValidationSplit
+This permutation result is for the **LAX-trained RF** (03e Step 7). Appendix notebook 03c has a separate permutation
+run on the **national** RF; don't use that one to explain the LAX model.
+
+## Lab tools (rubric): CrossValidator and TrainValidationSplit (03e Step 6, LAX RF)
 
 RF, min 10 rows per leaf. TVS = random 80/20; CV = 4 folds of whole year blocks (2003-08, 2009-13, 2014-18, 2019-23);
 "ours" = train to 2023, score 2024. All three pick **depth 10** (RMSE 419.3k / 446.4k / 431.1k). Our WAPE tuning
@@ -98,7 +102,8 @@ LR 13.8 s | GLR 15.5 s | DT 4.8 s | RF 5.9 s | GBT 47.7 s.
 
 ## Appendix: national training vs LAX-only, same 827 LAX route-months
 
-Notebook 03 trained the same 5 models on **all U.S. routes** (1.16M route-months). Scored only on the UPS + FedEx LAX
+Notebook 03 trained the same 5 models on **all U.S. routes** (the Oct 2003 - Dec 2023 part of the 1,160,994 prepared
+route-month rows; that total covers all splits, not just training). Scored only on the UPS + FedEx LAX
 rows (key check passed). Descriptive only: national settings were tuned on all routes with one seed.
 
 | Model | 2025 national | 2025 LAX-only | 2026 H1 national | 2026 H1 LAX-only |

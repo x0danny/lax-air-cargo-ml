@@ -2,8 +2,8 @@
 
 ## A. National models (notebook 03, Oct 18, 2026)
 
-Same 5 models trained on **all U.S. all-cargo routes** (1,160,994 route-months; train Oct 2003 - Dec 2023).
-2025 test, all routes:
+Same 5 models trained on **all U.S. all-cargo routes**. Notebook 02 prepared 1,160,994 route-month rows across **all**
+splits; the models trained on the Oct 2003 - Dec 2023 part. 2025 (exploratory backtest), all routes:
 
 | Model | WAPE | RMSE (k lbs) | vs last month |
 |---|---|---|---|
@@ -15,7 +15,7 @@ Same 5 models trained on **all U.S. all-cargo routes** (1,160,994 route-months; 
 | same as last month | 0.1963 | 554.2 | - |
 
 RF across 6 fits (seed 42 + seeds 1-5): 10.0-10.3% better than last month on all routes. A seed range is not a
-significance test. Full-train fit seconds (1.16M rows): LR 21.9, GLR 221.7, DT 13.7, RF 74.6, GBT 96.8.
+significance test. Full-train fit seconds (training part only): LR 21.9, GLR 221.7, DT 13.7, RF 74.6, GBT 96.8.
 Run outputs: [`run_exports/03_models.html`](../run_exports/03_models.html).
 
 **Why the main results use LAX-only training instead:** Dr. Woo approved focusing on UPS and FedEx at LAX. Notebook 03d
@@ -47,6 +47,10 @@ The UPS and FedEx slices are 7 and 19 routes in one month: a case study, not a s
 FedEx cargo is within ~0.7% of LAWA (FedEx flight counts differ ~3.6%). Line for the paper: "Yearly cargo totals match
 LAX airport reports within about 2% for UPS and FedEx." That supports the data being plausible, not the forecast being
 accurate.
+
+**Evidence status:** the comparison code is notebook 01, cell G (UPS); the numbers above are from the Oct 18 run notes.
+The printed output of cell G is **not** in this repo (`run_exports/01_ingest_clean.html` was exported before that cell
+was added). Rerun cell G and save its output (and the FedEx comparison) before citing these numbers in the paper.
 
 ## D. Not in the presentation
 

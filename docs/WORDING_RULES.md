@@ -13,6 +13,51 @@ breaks one of these, fix the sentence, not the rule.
 | "WAPE 0.10 = the total miss was 10% of the total pounds." | "90% accurate." |
 | "R2 of 0.94 is normal here: 'last month' alone gets ~0.94, because big routes stay big." | "R2 0.94 means the model is 94% accurate." |
 
+## Evaluation language (added Nov 7 after outside review)
+
+| Say | Don't say |
+|---|---|
+| "WAPE = total **absolute** forecast error / total actual pounds." | "total pounds missed" (sounds like over- and under-predictions cancel). |
+| "A high R2 alone doesn't show improvement over an already-strong baseline; 'last month' also gets ~0.94." | "R2 is useless." |
+| "2025 **exploratory backtest**" (use the same phrase everywhere). | "2025 test" with no qualifier. |
+| Flat months: "**on average** across flat months, 'last month' had the smaller miss in 2025 and 2026." | "RF lost every flat month." |
+| "RF did worse than 'last month' over 2024 as a whole, including every month Apr-Oct." | "RF lost all of 2024." |
+
+## The data itself
+
+| Say | Don't say |
+|---|---|
+| "**Monthly aggregated** records: one row per carrier, route, aircraft type and service class per month." | "data on every cargo flight leg" / "flight records". |
+| Market table = "**on-flight market** information (where traffic was loaded and unloaded under one flight number)." | "where the cargo was really headed" / "final destination". |
+| "1,160,994 prepared route-month rows across all splits." | "trained on 1.16M rows" (training is only the Oct 2003 - Dec 2023 part). |
+| "Clues describe the month through month-end; we **assume** they were available when forecasting." | Implying those numbers were public at the time (BTS publishes months later). |
+
+## Model behavior: measured vs explained
+
+| Measured (OK to state) | Explanation (label as plausible / hypothesis) |
+|---|---|
+| RF predicted below the previous month in Apr-Oct 2024 and did worse than "last month" in those months. | "RF had never seen a mail stream like this." |
+| January and December accounted for RF's net 2025 advantage on SDF. | "RF knows January drops." |
+| In the LAX permutation test, shuffling the seasonal clues hurt most. | "RF is a peak-season model" / "RF learned seasonality" as a full account. |
+
+Use the **LAX** permutation and CV/TVS results (03e Steps 6-7) to describe the LAX model. Appendix notebook 03c is the
+**national** RF: if shown, label it "national model" and don't use it to explain the LAX RF.
+
+## Reproduction (cluster vs Databricks)
+
+| Say | Don't say |
+|---|---|
+| "The job ran successfully on YARN; the reported data checks matched; forecasting results were broadly similar." | "Same answers" / "identical" / "the exact match proves the pipeline is identical." |
+| "DT and LR matched to 4 decimals, which is consistent with the same pipeline." | That match as proof. |
+| "The causes of the GBT/GLR differences were not isolated." | "The differences are from Spark versions and randomness" as fact. |
+
+## Verification claims
+
+- Only cite checks whose code **and** output we can show. The LAWA comparison code is in notebook 01 cell G, but its
+  printed output isn't saved in the repo yet: rerun and save it before citing.
+- Don't cite the outside raw-data rebuild from the Oct 18 notes unless its script and comparison output are found and
+  added to the repo.
+
 ## What the forecast is
 
 - Monthly forecasts only. **No claims about nightly, per-flight, per-shift or per-can load planning.**

@@ -49,8 +49,10 @@ step. If it does, click the links by hand and run the script again (it skips wha
 **Overlapping months:** the last two files both contain Jul-Dec 2025. Notebook 01 keeps each month from one file only
 (the newer one, which has BTS's revisions). That is the difference between 22,420,956 raw and 22,004,749 clean rows.
 
-**What one row means:** one carrier x route x aircraft type x service class **for a whole month** (not one flight).
-A box going LAX -> SDF -> JFK is counted on both legs, so totals are pounds moved, not unique shipments.
+**What one row means:** one carrier x route x aircraft type x service class **for a whole month** (monthly aggregated
+totals, not individual flights). A box going LAX -> SDF -> JFK is counted on both legs, so totals are pounds moved, not
+unique shipments. The **market** table is BTS's on-flight market (where traffic was loaded and unloaded while the flight
+number stayed the same). It does not show a package's full journey or final destination.
 
 ## 2. Form 41, Schedule P-5.2 (cost layer, notebook 06 only)
 
@@ -67,5 +69,6 @@ data stays frozen at June 2026).
 ## Outside cross-checks used (not loaded into Spark)
 
 - LAWA (LAX airport) market share statistics: <https://www.lawa.org/lawa-investor-relations/statistics-for-lax/market-share-statistics>.
-  Our yearly cargo totals match LAWA within about 2% for UPS and FedEx.
+  Per the Oct 18 run notes, yearly cargo totals match LAWA within about 2% for UPS and FedEx. The saved output for that
+  check isn't in the repo yet (see `results/appendix.md`, section C).
 - USPS OIG report on postal air transportation: <https://www.uspsoig.gov/sites/default/files/reports/2025-06/25-022-r25.pdf>

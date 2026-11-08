@@ -46,22 +46,24 @@ Freight and mail come from rounded monthly values, so they are approximate.
 **RF vs "same as last month":** -10.1% (2024, worse), **+23.1% (2025, all 3 seeds better)**, +7.1% (2026).
 In 2026 both Linear Regression and the 12-month average beat RF on this route.
 
-WAPE example, 2025: the route carried 72.33M lbs. "Last month" missed ~7.36M lbs in total over the 12 monthly guesses;
-RF missed ~5.66M. That is ~1.7M lbs less miss.
+WAPE example, 2025 (exploratory backtest): the route carried 72.33M lbs. "Last month" had ~7.36M lbs of total absolute
+error over the 12 monthly forecasts; RF had ~5.66M. That is ~1.7M lbs less absolute error.
 
 ## Findings (one route, descriptive)
 
-1. **The 2024 climb: RF lost 7 months in a row (Apr - Oct 2024, 0 of 3 seeds each month).** Every month it predicted
-   *below* last month's value, as if expecting a pullback that never came. In the 9 months that rose more than 5%,
-   RF's average miss was 0.61M vs 0.53M for "last month". **Hypothesis:** the climb was mostly a new mail stream on a
-   route that had been about 90% freight, and RF (trained on 2003-2023) had no history like that.
-2. **2025: RF's whole edge came from about 2 months, January and December 2025 (peak season).** Jan 2025: RF missed
-   0.42M vs 1.41M for "last month". Dec 2025: 0.28M vs 1.05M. The other 10 months were roughly even (~4.9M total miss
-   each). This fits 03e's permutation importance (month of year and same month last year matter most), but it is not
-   proven for these two months.
-3. **Flat months (moved less than 5%): "last month" beats RF in every period.** Average miss in flat months: 2025 RF
-   0.15M vs last month 0.05M; 2026 RF 0.22M vs last month 0.09M. Example May 2025: actual 6.635M, last month guessed
-   6.628M, RF guessed 6.390M.
+1. **2024: RF did worse than "last month" over the year as a whole (-10.1%), and lost every month from April to October
+   (0 of 3 seeds each month).** It did not lose every 2024 month. In each of those 7 months it predicted *below* the
+   previous month's value. In the 9 months that rose more than 5%, RF's average miss was 0.61M vs 0.53M for "last
+   month". **Hypothesis only:** the climb was mostly a new mail stream on a route that had been about 90% freight, and
+   the 2003-2023 training data may not have held a comparable pattern. Not tested.
+2. **2025: RF's net advantage came from about 2 months, January and December 2025.** Jan 2025: RF missed 0.42M vs 1.41M
+   for "last month". Dec 2025: 0.28M vs 1.05M. The other 10 months were roughly even (~4.9M total miss each). This is
+   consistent with 03e's permutation result (the seasonal clues mattered most), so seasonality is a **plausible**
+   explanation. It is not shown to be why RF did better in these two months.
+3. **Flat months (moved less than 5%): on average, "last month" had the smaller miss in both 2025 and 2026.** Average
+   miss across the flat months: 2025 RF 0.15M vs last month 0.05M; 2026 RF 0.22M vs last month 0.09M. These are group
+   averages, not a claim that RF lost every flat month or every seed. Example May 2025: actual 6.635M, last month
+   guessed 6.628M, RF guessed 6.390M.
 4. Seeds: RF is stable (narrow range). GBT moves a lot from seed to seed.
 5. Linear Regression was best in 2026 H1 but -93% vs last month in 2024 and -30% in 2025, so it is not consistent, and
    2026 is only 6 months.

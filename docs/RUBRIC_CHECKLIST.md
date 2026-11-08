@@ -12,8 +12,8 @@ For Edward and Soliman (paper + slides). "Where" points to what to cite or scree
 | Comparison tables | Done | `results/03e_main_models.md`, `results/09_spark_submit.md` |
 | RMSE / R2 / other metrics | Done: WAPE, RMSE, MAE, R2 | 03e and cluster `model_scores.csv` |
 | Computing time | Done | `results/03e_main_models.md` (Databricks), `results/09_spark_submit.md` (cluster) |
-| CrossValidator + TrainValidationSplit | Done (Spark's built-in tools) | notebooks 03c (national RF) and 03e Step 6 (LAX RF) |
-| Permutation feature importance | Done | 03c (national), 03e Step 7 (LAX); `results/03e_main_models.md` |
+| CrossValidator + TrainValidationSplit | Done (Spark's built-in tools) | **03e Step 6 (LAX RF)**: use this one. Appendix 03c ran the same on the national RF; label it "national" if shown. |
+| Permutation feature importance | Done | **03e Step 7 (LAX RF)**: use this one; `results/03e_main_models.md`. Appendix 03c = national RF, not for explaining the LAX model. |
 | H/W and S/W specs | Done | `results/09_spark_submit.md` specs table. Databricks Serverless doesn't expose node type / worker count. |
 | spark-submit on the lab cluster (YARN, HDFS) | Done Nov 7 | `spark_submit/`, `scripts/lax_models_submit.py` |
 | GitHub: markdown, ipynb, data directions | Done | this repo (`notebooks/*.ipynb`, `README.md`, `data/README.md`) |
@@ -35,7 +35,7 @@ For Edward and Soliman (paper + slides). "Where" points to what to cite or scree
 3. Pipeline: Databricks 01-03e -> 09 export -> spark-submit on YARN/HDFS
 4. Target + time split + baselines ("same as last month" is the bar)
 5. Main results table (03e) + "lowest WAPE, not best on every measure"
-6. What RF learned: permutation importance (season + same month last year)
+6. Which clues the LAX RF relies on: 03e permutation importance (seasonal clues hurt most when shuffled; a plausible explanation, not a full account)
 7. UPS LAX -> SDF case study: the route table, then the forecast chart
 8. Cost per lb and unused capacity (estimates)
 9. Cluster reproduction table + specs
