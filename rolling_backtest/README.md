@@ -5,6 +5,7 @@ Produced by [`notebooks/10_rolling_backtest.py`](../notebooks/10_rolling_backtes
 
 | File | What it is |
 |---|---|
+| `../run_exports/10_rolling_backtest.html` | The notebook exported from Databricks with all its outputs (open in a browser). |
 | `databricks_run_output.txt` | Everything the notebook printed: code check, every year's date boundaries, chosen settings, yearly WAPE, and the final tables. |
 | `code_check_vs_03e.csv` | Step 2: 03e's original setup re-run (2025 / 2026 H1 WAPE). Matches 03e. |
 | `wape_by_year_ups_fedex.csv` | WAPE per year (2010-2023) for all 8 methods, UPS + FedEx LAX. |

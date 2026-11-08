@@ -30,7 +30,7 @@ For Edward and Soliman (paper + slides). "Where" points to what to cite or scree
 | Instructor topic approval | Daniel | Confirm Dr. Woo's approval is on record (he approved the UPS/FedEx LAX focus). |
 | Check against the full grading rubric | Team | This checklist only covers the requirements we've seen (project instructions + items seen Oct 18). Compare the paper and slides with Dr. Woo's actual rubric. |
 | GLR mismatch in the notebook 10 code check | Open (flag it) | GLR 0.1773 vs 03e 0.1807 (2025); unexplained. RF, LR, DT, GBT and baselines matched. Flag it in the paper; no rerun needed. |
-| Export notebook 10 with outputs (HTML) | Daniel | Databricks: File > Export > HTML, add to `run_exports/`. |
+| Export notebook 10 with outputs (HTML) | Done Nov 7 | `run_exports/10_rolling_backtest.html` |
 
 ## Suggested slide order (from the results)
 

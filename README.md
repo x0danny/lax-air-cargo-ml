@@ -104,7 +104,7 @@ FedEx 2025 and the 12-month average wins all-LAX 2026 and UPS 2026. See [`result
 | [`results/`](results/) | Results write-ups for the paper and slides. |
 | [`docs/`](docs/) | `WORDING_RULES.md` (say this / not this), `RUBRIC_CHECKLIST.md` (what's done, what's left). |
 | [`figures/`](figures/) | Charts. Two data charts + the notebook 08 SDF forecast chart are for the main slides; four are from the **national** model (appendix only). See [`figures/README.md`](figures/README.md). |
-| [`run_exports/`](run_exports/) | HTML exports of Databricks runs **with printed outputs** (Oct 18 national runs of 01, 02, 03, 03b, 03c, 04). Download and open in a browser. |
+| [`run_exports/`](run_exports/) | HTML exports of Databricks runs **with printed outputs** (Oct 18 national runs of 01, 02, 03, 03b, 03c, 04; Nov 7 notebook 10 year-by-year backtest). Download and open in a browser. |
 
 ---
 

@@ -2,7 +2,8 @@
 
 Run Nov 7, 2026 by Daniel on **Databricks Free Edition (Serverless)**, notebook
 [`notebooks/10_rolling_backtest.py`](../notebooks/10_rolling_backtest.py). Run time: 3.3 min code check + 1 h 37 min for
-the 14 years. Full printed output: [`rolling_backtest/databricks_run_output.txt`](../rolling_backtest/databricks_run_output.txt).
+the 14 years. Full printed output: [`rolling_backtest/databricks_run_output.txt`](../rolling_backtest/databricks_run_output.txt);
+notebook with outputs: [`run_exports/10_rolling_backtest.html`](../run_exports/10_rolling_backtest.html).
 Tables as CSV: [`rolling_backtest/`](../rolling_backtest/). Chart: [`figures/04_rolling_backtest_wape_by_year.png`](../figures/04_rolling_backtest_wape_by_year.png).
 
 ## Question
