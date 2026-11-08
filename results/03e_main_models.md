@@ -43,7 +43,7 @@ Every prediction is kept between 0 and 2x the biggest month in national training
 | 12-month average | 0.1537 | 0.1540 | 0.1536 | 0.0866 | **0.0854** | 0.0870 |
 | same month last year | 0.2759 | 0.3010 | 0.2680 | 0.1169 | 0.1228 | 0.1150 |
 
-**Across years:** a separate year-by-year backtest (2010-2023, `results/rolling_backtest.md`) found RF beat "last month" in all 14 years, but Linear Regression did about as well overall. The "only RF beat last month" result below is specific to 2025.
+**Across years:** a separate year-by-year backtest (2010-2023, `results/rolling_backtest.md`) found RF beat "last month" in all 14 years, but Linear Regression did as well or better overall (lowest in 9 of 14 years vs RF's 4). The "only RF beat last month" result below is specific to 2025.
 
 **Plain reading**
 - **Only Random Forest beat "same as last month" in 2025.** The other four did worse than the simple guess.

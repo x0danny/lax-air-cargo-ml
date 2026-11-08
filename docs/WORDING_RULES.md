@@ -115,13 +115,14 @@ SDF's error will differ from the all-LAX error because the routes differ. What m
 
 | Say | Don't say |
 |---|---|
-| "RF had lower WAPE than 'same as last month' in all 14 years of the 2010-2023 backtest." | "RF is the best model in every year." (LR was lowest in 6 years, RF in 5.) |
-| "Linear Regression performed about as well as RF overall (pooled WAPE 0.0894 vs 0.0898); RF led in 2016 and 2020-2023." | "Only RF beats the baseline." (True in 2025, not in 2010-2023.) |
-| "RF's gain over 'last month' was smaller in 2020-2023 than in 2010-2019." | A cause for that trend (not established). |
+| "RF had lower WAPE than 'same as last month' in all 14 years of the 2010-2023 backtest." | "RF is the best model." (LR was lowest of all 8 in 9 years, RF in 4.) |
+| "Linear Regression performed as well or better overall (pooled WAPE 0.0894 vs RF 0.0901); RF was lowest in 2020-2023." | "Only RF beats the baseline." (True in 2025, not in 2010-2023.) |
+| "RF's advantage over 'last month' was not confined to 2025." | "2025 wasn't lucky." (Too definitive.) |
+| "RF's gain over 'last month' was smaller in 2020-2023 than in 2011-2019." | Extending that trend to 03e's 2025 +8% (different training procedure), or giving a cause. |
 | "Exploratory year-by-year backtest." | "Validated" / "proves it works" (designed after seeing 2024-25; timely-data assumption). |
 | "14 of 14 years" as a consistency count. | As a significance test (neighboring years share training data). |
 
 ## Out of scope (don't present as done)
 
-- Rolling backtest across 2010-2023: DONE Nov 7 (`results/rolling_backtest.md`). Not done: monthly retraining, other routes' populations.
+- Rolling backtest across 2010-2023: DONE Nov 7 on Databricks (notebook 10, `results/rolling_backtest.md`). Not done: monthly retraining, other routes' populations.
 - Network-wide training of all 5 models for the LAX design = not run, not planned.

@@ -17,7 +17,7 @@
 
 | File | What it shows | Notes |
 |---|---|---|
-| `04_rolling_backtest_wape_by_year.png` | WAPE by year 2010-2023 for all 5 models and 2 baselines, each year trained only on earlier years | From `scripts/summarize_rolling_backtest.py`. Point at: RF (green) below "last month" (black dashed) every year; LR (blue) close to RF throughout and ahead before 2016; RF lowest 2020-2023. |
+| `04_rolling_backtest_wape_by_year.png` | WAPE by year 2010-2023 for all 5 models and 2 baselines, each year trained only on earlier years | From notebook 10 on Databricks. Point at: RF (green) below "last month" (black dashed) every year; LR (blue) close to RF and lowest in most years through 2019; RF lowest 2020-2023. |
 
 ## Appendix only: these use the NATIONAL model (notebook 03), not the main LAX model (03e)
 

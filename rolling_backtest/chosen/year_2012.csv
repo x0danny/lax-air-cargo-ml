@@ -1,6 +1,0 @@
-eval_year,model,params
-2012,Linear Regression,{'regParam': 0.01}
-2012,Generalized Linear Regression,"{'variant': 'tweedie', 'regParam': 0.01}"
-2012,Decision Tree,"{'maxDepth': 8, 'minInstancesPerNode': 10}"
-2012,Random Forest,"{'maxDepth': 10, 'minInstancesPerNode': 10}"
-2012,Gradient-Boosted Trees,"{'maxDepth': 3, 'minInstancesPerNode': 10}"

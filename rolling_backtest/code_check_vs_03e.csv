@@ -1,0 +1,9 @@
+model,2025,2026 H1
+Random Forest,0.1038,0.0832
+last_month,0.1128,0.1059
+Decision Tree,0.1288,0.1288
+Gradient-Boosted Trees,0.1404,0.1251
+Linear Regression,0.1416,0.102
+avg_12_months,0.1537,0.0866
+Generalized Linear Regression,0.1773,0.1608
+same_month_last_year,0.2759,0.1169

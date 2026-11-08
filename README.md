@@ -17,7 +17,7 @@ Edward Salame, Soliman Wahab, Daniel Ramirez
 | **Models (Spark ML)** | Linear Regression, Generalized Linear Regression (Poisson), Decision Tree, Random Forest, Gradient-Boosted Trees |
 | **Bar to beat** | 3 simple baselines: same as last month, 12-month average, same month last year |
 | **Main result** | **Random Forest had the lowest WAPE: about 8% less error than "same as last month" in the 2025 exploratory backtest**, on Databricks and on the lab cluster. The other 4 models did *worse* than "last month" in 2025. |
-| **Across years** | Year-by-year backtest 2010-2023 (each year trained only on earlier years): RF beat "last month" in **all 14 years**, but **Linear Regression did about as well overall**; RF led in 2016 and 2020-2023. See [`results/rolling_backtest.md`](results/rolling_backtest.md). |
+| **Across years** | Year-by-year backtest 2010-2023 (each year trained only on earlier years): RF beat "last month" in **all 14 years**, but **Linear Regression did as well or better overall** (lowest of all 8 methods in 9 of 14 years vs RF's 4); RF was lowest in 2020-2023. Run on Databricks (notebook 10). See [`results/rolling_backtest.md`](results/rolling_backtest.md). |
 | **Case study** | UPS LAX -> Louisville (SDF): the route went from ~2M to 6-7M lbs/month; mail was ~3/4 of the 2024-25 growth. RF did worse than "last month" over 2024 as a whole (including every month Apr-Oct), then beat it by 23.1% over 2025. |
 | **Platforms** | Databricks Free Edition (Spark 4.2.0) for data engineering + models; the CIS 5560 lab cluster (`spark-submit`, YARN, HDFS, Spark 3.5.6) to reproduce the models |
 
@@ -48,10 +48,10 @@ Lab cluster (HDFS /user/<you>/t100/)
 spark_submit/  run.log, model_scores.csv, predictions.csv
                (data checks match Databricks; scores close, not identical)
 
-data/lax_rows.parquet
-   |  spark-submit scripts/rolling_backtest_submit.py   (year-by-year backtest 2010-2023, Spark 3.5.6)
+Databricks (same t100_lax_rows table)
+   |  10_rolling_backtest   year-by-year backtest 2010-2023 (each year trained only on earlier years)
    v
-rolling_backtest/  predictions per year, by_year.csv, pooled.csv, wins.csv, chart
+rolling_backtest/  run output, yearly + pooled tables (CSV); chart in figures/
 ```
 
 **One row in the model** = one carrier x origin x destination x month (e.g. *UPS, LAX -> SDF, March 2024*).
@@ -98,7 +98,7 @@ FedEx 2025 and the 12-month average wins all-LAX 2026 and UPS 2026. See [`result
 | [`notebooks/`](notebooks/) | The notebooks in the presentation. Each one comes two ways: `.py` (Databricks source; import this into Databricks) and `.ipynb` (same code; easy to read on GitHub). |
 | [`notebooks/appendix/`](notebooks/appendix/) | Supporting / older work: 03b July 2026 check, **03c CV/TVS/permutation on the national RF** (not the LAX model; label it "national" if shown), 03d training-pool test, 04 national case study, 05 business insights (not run, not presented), 07 route-activity classifier (not presented). |
 | [`scripts/`](scripts/) | `t100_setup.sh` (sort + measure raw files), `t100_all.sh` (download attempt + unzip + measure), `lax_models_submit.py` (the spark-submit job), `databricks_to_ipynb.py` (rebuilds the .ipynb files). |
-| [`rolling_backtest/`](rolling_backtest/) | Year-by-year backtest 2010-2023: predictions for every year, tuning and chosen settings, summaries, chart, run logs. Write-up: [`results/rolling_backtest.md`](results/rolling_backtest.md). |
+| [`rolling_backtest/`](rolling_backtest/) | Year-by-year backtest 2010-2023 (Databricks, notebook 10): full run output and the result tables as CSV. Write-up: [`results/rolling_backtest.md`](results/rolling_backtest.md). |
 | [`spark_submit/`](spark_submit/) | Evidence from the lab cluster run: `run.log`, `model_scores_csv/`, `predictions_csv/`. |
 | [`data/`](data/) | `lax_rows.parquet` (the 7,268 model-ready LAX rows, 1.8 MB), `size_report.txt`, and [download directions](data/README.md). Raw BTS data is **not** committed (2.58 GB). |
 | [`results/`](results/) | Results write-ups for the paper and slides. |
@@ -127,6 +127,7 @@ FedEx 2025 and the 12-month average wins all-LAX 2026 and UPS 2026. See [`result
 | 5 | `06_form41_cost` | cost tables; needs the Form 41 files (see `data/README.md`) |
 | 6 | `08_lax_sdf_walkthrough` | SDF month table + chart (no training) |
 | 7 | `09_export_lax_rows` | `lax_rows.parquet` for the cluster |
+| 8 | `10_rolling_backtest` | year-by-year backtest 2010-2023 (needs `t100_lax_rows`; about 1 h 40 min on Free Edition; re-running skips saved years) |
 
 Optional: `appendix/03c_cv_tvs_permutation_national` runs the same tools on the **national** RF.
 
@@ -150,17 +151,7 @@ spark-submit --master yarn lax_models_submit.py --input t100/lax_rows.parquet --
 hdfs dfs -get t100/out/model_scores_csv t100/out/predictions_csv .
 ```
 
-Add `--tune` to redo 03e's whole grid search on the cluster (slower).
-
-**Year-by-year backtest** (same input file; about 25-30 minutes on 2 cores):
-
-```bash
-spark-submit --master yarn rolling_backtest_submit.py --input t100/lax_rows.parquet --output t100/rolling --replicate-03e
-hdfs dfs -get t100/rolling .
-python scripts/summarize_rolling_backtest.py rolling    # tables + chart (pandas, matplotlib)
-```
-
-`--replicate-03e` first re-runs 03e's original setup as a code check. Years already saved are skipped on restart. The script stops if the data check fails
+Add `--tune` to redo 03e's whole grid search on the cluster (slower). The script stops if the data check fails
 (2025 "last month" WAPE must be 0.1128, the same as Databricks).
 
 **What the Nov 7 run showed:** the job ran successfully on YARN (Spark 3.5.6, Python 3.6.8, 2.4 minutes). The reported

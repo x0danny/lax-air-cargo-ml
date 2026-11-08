@@ -1,6 +1,0 @@
-eval_year,model,params
-2021,Linear Regression,{'regParam': 0.0}
-2021,Generalized Linear Regression,"{'variant': 'tweedie', 'regParam': 0.01}"
-2021,Decision Tree,"{'maxDepth': 6, 'minInstancesPerNode': 10}"
-2021,Random Forest,"{'maxDepth': 8, 'minInstancesPerNode': 10}"
-2021,Gradient-Boosted Trees,"{'maxDepth': 6, 'minInstancesPerNode': 10}"
