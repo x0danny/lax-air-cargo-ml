@@ -13,6 +13,12 @@
 |---|---|---|
 | `03_lax_sdf_forecast_vs_actual_LAX_RF.png` | **The main SDF chart.** UPS LAX -> SDF, Jan 2024 - Jun 2026: actual vs "same as last month", the 12-month average, and Random Forest (3 faint individual runs + their average). Models trained on UPS + FedEx LAX routes, 2003-2023 (notebook 03e). | The bold green line is the 3-run average **for display only**; scores are per run, then averaged (`results/08_ups_lax_sdf.md`). The chart's "2025 test" label = the 2025 exploratory backtest. What to point at: RF below the actual every month Apr-Oct 2024; Jan and Dec 2025, where RF was much closer than "last month"; flat months (e.g. May 2025) where "last month" was closer. |
 
+## Year-by-year backtest chart
+
+| File | What it shows | Notes |
+|---|---|---|
+| `04_rolling_backtest_wape_by_year.png` | WAPE by year 2010-2023 for all 5 models and 2 baselines, each year trained only on earlier years | From `scripts/summarize_rolling_backtest.py`. Point at: RF (green) below "last month" (black dashed) every year; LR (blue) close to RF throughout and ahead before 2016; RF lowest 2020-2023. |
+
 ## Appendix only: these use the NATIONAL model (notebook 03), not the main LAX model (03e)
 
 Made by notebook 04 on Oct 18 from the national Random Forest (trained on all U.S. routes). Their numbers do **not**

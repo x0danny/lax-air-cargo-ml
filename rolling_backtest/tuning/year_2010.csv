@@ -1,0 +1,22 @@
+eval_year,model,params,val_wape
+2010,Linear Regression,{'regParam': 0.0},0.1071982505585703
+2010,Linear Regression,{'regParam': 0.01},0.10682827716279526
+2010,Linear Regression,{'regParam': 0.1},0.1068284086962032
+2010,Generalized Linear Regression,"{'variant': 'poisson', 'regParam': 0.01}",0.1174275529824358
+2010,Generalized Linear Regression,"{'variant': 'tweedie', 'regParam': 0.01}",0.12560016048829623
+2010,Generalized Linear Regression,"{'variant': 'gaussian_log', 'regParam': 0.01}",0.4457422898186242
+2010,Decision Tree,"{'maxDepth': 4, 'minInstancesPerNode': 10}",0.11703094808911799
+2010,Decision Tree,"{'maxDepth': 4, 'minInstancesPerNode': 50}",0.12005742529052534
+2010,Decision Tree,"{'maxDepth': 6, 'minInstancesPerNode': 10}",0.12305337167063433
+2010,Decision Tree,"{'maxDepth': 6, 'minInstancesPerNode': 50}",0.11769460700692236
+2010,Decision Tree,"{'maxDepth': 8, 'minInstancesPerNode': 10}",0.11982471598798534
+2010,Decision Tree,"{'maxDepth': 8, 'minInstancesPerNode': 50}",0.11749626912217329
+2010,Random Forest,"{'maxDepth': 6, 'minInstancesPerNode': 10}",0.10932269871184162
+2010,Random Forest,"{'maxDepth': 6, 'minInstancesPerNode': 50}",0.11033910482197157
+2010,Random Forest,"{'maxDepth': 8, 'minInstancesPerNode': 10}",0.10814883147815518
+2010,Random Forest,"{'maxDepth': 8, 'minInstancesPerNode': 50}",0.11007115362507132
+2010,Random Forest,"{'maxDepth': 10, 'minInstancesPerNode': 10}",0.10759107814850442
+2010,Random Forest,"{'maxDepth': 10, 'minInstancesPerNode': 50}",0.10995268122639354
+2010,Gradient-Boosted Trees,"{'maxDepth': 3, 'minInstancesPerNode': 10}",0.12133846166967932
+2010,Gradient-Boosted Trees,"{'maxDepth': 4, 'minInstancesPerNode': 10}",0.11751256148661114
+2010,Gradient-Boosted Trees,"{'maxDepth': 6, 'minInstancesPerNode': 10}",0.12671225364125555

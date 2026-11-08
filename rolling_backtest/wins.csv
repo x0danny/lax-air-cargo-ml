@@ -1,0 +1,16 @@
+slice,model,beats_last_month,beats_last_month_every_seed,beats_avg_12_months,beats_avg_12_months_every_seed,beats_same_month_last_year,beats_same_month_last_year_every_seed,years,median_yearly_vs_last_month_pct,best_model_years
+UPS+FedEx LAX,Random Forest,14,14,12,12,11,11,14,26.374500754201172,5
+UPS+FedEx LAX,Linear Regression,14,14,13,13,13,13,14,28.814876093174448,6
+UPS+FedEx LAX,Generalized Linear Regression,8,8,3,3,8,8,14,5.690926572375843,1
+UPS+FedEx LAX,Decision Tree,14,14,6,6,9,9,14,15.407958086321111,0
+UPS+FedEx LAX,Gradient-Boosted Trees,12,12,6,4,11,10,14,22.009774952095768,1
+UPS-LAX,Random Forest,14,14,7,7,8,7,14,30.21701599765207,2
+UPS-LAX,Linear Regression,14,14,6,6,6,6,14,25.275931845118002,4
+UPS-LAX,Generalized Linear Regression,11,11,5,5,5,5,14,20.387553961948573,1
+UPS-LAX,Decision Tree,11,11,3,3,6,6,14,11.638978286763653,1
+UPS-LAX,Gradient-Boosted Trees,13,13,5,3,6,6,14,20.695018216255217,0
+FedEx-LAX,Random Forest,14,14,12,11,11,11,14,26.089086412325244,5
+FedEx-LAX,Linear Regression,13,13,13,13,13,13,14,29.714421592843493,6
+FedEx-LAX,Generalized Linear Regression,8,8,3,3,8,8,14,3.238852295766487,1
+FedEx-LAX,Decision Tree,14,14,6,6,9,9,14,17.973983163431157,0
+FedEx-LAX,Gradient-Boosted Trees,12,12,10,6,11,11,14,21.86189603157101,1

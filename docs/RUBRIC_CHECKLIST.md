@@ -16,6 +16,7 @@ For Edward and Soliman (paper + slides). "Where" points to what to cite or scree
 | Permutation feature importance | Done | **03e Step 7 (LAX RF)**: use this one; `results/03e_main_models.md`. Appendix 03c = national RF, not for explaining the LAX model. |
 | H/W and S/W specs | Done | `results/09_spark_submit.md` specs table. Databricks Serverless doesn't expose node type / worker count. |
 | spark-submit on the lab cluster (YARN, HDFS) | Done Nov 7 | `spark_submit/`, `scripts/lax_models_submit.py` |
+| Year-by-year backtest 2010-2023 (extra validation) | Done Nov 7 | `results/rolling_backtest.md`, `rolling_backtest/`, `figures/04_rolling_backtest_wape_by_year.png` |
 | GitHub: markdown, ipynb, data directions | Done | this repo (`notebooks/*.ipynb`, `README.md`, `data/README.md`) |
 
 ## Still to do (team)
@@ -36,6 +37,7 @@ For Edward and Soliman (paper + slides). "Where" points to what to cite or scree
 4. Target + time split + baselines ("same as last month" is the bar)
 5. Main results table (03e) + "lowest WAPE, not best on every measure"
 6. Which clues the LAX RF relies on: 03e permutation importance (seasonal clues hurt most when shuffled; a plausible explanation, not a full account)
+6b. Does it hold across years? Year-by-year backtest 2010-2023 (chart 04): RF beat last month 14/14; LR about as good overall
 7. UPS LAX -> SDF case study: the route table, then the forecast chart
 8. Cost per lb and unused capacity (estimates)
 9. Cluster reproduction table + specs
