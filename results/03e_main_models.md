@@ -50,9 +50,11 @@ Every prediction is kept between 0 and 2x the biggest month in national training
   We report all five anyway.
 - RF helped UPS much more than FedEx in 2025 (about 18% vs 4%).
 - In 2026 H1 the 12-month average came close to RF overall and **beat it on UPS** (0.0854 vs 0.0879).
-- Why the other four lost on LAX-only data is a **hypothesis, not tested**: 6,441 rows may be too few for them
-  (fewer examples per category; deep trees fitting noise). Supporting hint: trained on the national data (next table),
-  four of the five did much better on the same LAX rows.
+- Why the other four lost in 2025 is **not established**. An earlier guess was that 6,441 rows is too few for them.
+  The year-by-year backtest (`results/rolling_backtest.md`) weakens that: historical runs show that LR and DT could
+  outperform "last month" with fewer training observations (2010 used 2,161 rows). Therefore, sample size alone is not
+  an established explanation for their weaker 2025 performance; the cause remains unresolved. (Trained on the national
+  data, four of the five did better on the same 2025 LAX rows; see the table at the end.)
 
 ## RF is best by WAPE, not by every measure (RMSE, from the cluster rerun)
 

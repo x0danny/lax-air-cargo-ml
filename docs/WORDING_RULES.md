@@ -121,6 +121,10 @@ SDF's error will differ from the all-LAX error because the routes differ. What m
 | "RF's gain over 'last month' was smaller in 2020-2023 than in 2011-2019." | Extending that trend to 03e's 2025 +8% (different training procedure), or giving a cause. |
 | "Exploratory year-by-year backtest." | "Validated" / "proves it works" (designed after seeing 2024-25; timely-data assumption). |
 | "14 of 14 years" as a consistency count. | As a significance test (neighboring years share training data). |
+| "Training always ended before the test year (printed date checks)." | "The models never peeked ahead." (Not independently proven upstream; the backtest also uses today's revised BTS data.) |
+| "The 2025 pattern resembles 2020-2023; the two evaluations used different procedures." | "2025 was unusual." |
+| "Sample size alone is not an established explanation for the other models' weaker 2025 results." | "The small dataset broke the other models." |
+| "GLR had the highest pooled WAPE; its code-check score didn't match 03e (unexplained)." | "GLR is the worst in every result" / a cause for the mismatch (e.g. "solver sensitivity"). |
 
 ## Out of scope (don't present as done)
 

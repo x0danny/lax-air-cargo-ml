@@ -31,9 +31,11 @@ Then everything moves forward one year: 14 years, 4,280 evaluated route-months.
 - RF and GBT: 3 seeds (42, 1, 2), each scored separately, then averaged (same rule as 03e).
 
 **Checks (all passed, see the run output):**
-- **Code check:** re-running 03e's original setup reproduced 03e exactly: RF 0.1038 / 0.0832, last month 0.1128 / 0.1059,
-  Decision Tree 0.1288 / 0.1288, GBT 0.1404 / 0.1251, Linear Regression 0.1416 / 0.1020 (2025 / 2026 H1). Only GLR moved
-  slightly (0.1773 vs 0.1807). ([`code_check_vs_03e.csv`](../rolling_backtest/code_check_vs_03e.csv))
+- **Code check:** re-running 03e's original setup matched 03e to 4 decimals for RF 0.1038 / 0.0832, Decision Tree
+  0.1288 / 0.1288, GBT 0.1404 / 0.1251, Linear Regression 0.1416 / 0.1020 and all three baselines (last month 0.1128 /
+  0.1059) (2025 / 2026 H1). **GLR did not match** (0.1773 vs 0.1807 in 2025, 0.1608 vs 0.1637 in 2026 H1). The GLR
+  discrepancy remains unexplained. The RF-versus-baseline results are unaffected.
+  ([`code_check_vs_03e.csv`](../rolling_backtest/code_check_vs_03e.csv))
 - **Date boundaries checked every year** (tuning rows end before the validation year; refit rows end before the
   evaluation year): 14 of 14 passed.
 - No blank predictions; every model scored on the same rows each year; "lowest of all 8" adds up to 14.
@@ -113,7 +115,9 @@ the lowest of all 8 in 6 of 14 years** (LR 4, RF 2).
    month).
 6. **What this changes about the 2025 story:** in 2025 only RF beat "last month" and Linear Regression did much worse
    (-25.5%). Over 2010-2023 that was not typical: RF, LR and DT beat "last month" every year, and LR was usually the best.
-   The 2025 pattern looks more like 2020-2023, when RF led and LR fell back. Why LR got worse recently is not established.
+   The 2025 pattern looks more like 2020-2023, when RF led and LR fell back, but the 2025 run used a different
+   procedure (no refit with the validation year), so keep the two evaluations separate rather than calling 2025
+   "unusual". Why LR got worse recently is not established.
 
 ## Wording for the paper and slides
 
@@ -124,4 +128,8 @@ the lowest of all 8 in 6 of 14 years** (LR 4, RF 2).
 - Not OK: "2025 wasn't lucky" or "this proves the model works in practice." It is an **exploratory backtest**: the method
   was designed after seeing 2024-2025, it assumes last month's numbers were available in time, and neighboring years
   share training data, so "14 of 14" is a consistency count, not a significance test.
+- Not OK: "the models never peeked ahead." The printed date boundaries show training always ended before the test year,
+  but that doesn't independently prove every upstream feature and selection step is free of later information. One
+  known example: the backtest uses today's revised BTS data, not the numbers published at the time, so it is a
+  test in hindsight, not a replay of what could have been forecast back then.
 - 270-354 route-months per year; per-carrier counts are smaller (UPS 858 total).
