@@ -53,8 +53,10 @@ Use the **LAX** permutation and CV/TVS results (03e Steps 6-7) to describe the L
 
 ## Verification claims
 
-- Only cite checks whose code **and** output we can show. The LAWA comparison code is in notebook 01 cell G, but its
-  printed output isn't saved in the repo yet: rerun and save it before citing.
+- Only cite checks whose code **and** output we can show. LAWA cross-check: code in notebook 01 cell G, output saved
+  in `run_exports/01_cell_G_lawa_cross_check.txt` (Nov 9). OK: "cargo totals match LAWA within 1.7% for UPS and FedEx
+  (2021, 2025)". Not OK: "our 22M rows match the airport" (only 2 years x 2 carriers), or a reason for the FedEx
+  flight-count gap.
 - Don't cite the outside raw-data rebuild from the Oct 18 notes unless its script and comparison output are found and
   added to the repo.
 

@@ -105,6 +105,6 @@ files this pipeline reads.
 ## Outside cross-checks used (not loaded into Spark)
 
 - LAWA (LAX airport) market share statistics: <https://www.lawa.org/lawa-investor-relations/statistics-for-lax/market-share-statistics>.
-  Per the Oct 18 run notes, yearly cargo totals match LAWA within about 2% for UPS and FedEx. The saved output for that
-  check isn't in the repo yet (see `results/appendix.md`, section C).
+  Notebook 01 cell G compares UPS and FedEx yearly totals (2021, 2025): cargo within 1.7%. Output and table:
+  `run_exports/01_cell_G_lawa_cross_check.txt`, `results/appendix.md` section C.
 - USPS OIG report on postal air transportation: <https://www.uspsoig.gov/sites/default/files/reports/2025-06/25-022-r25.pdf>

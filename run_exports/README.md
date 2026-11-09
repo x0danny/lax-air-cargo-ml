@@ -5,6 +5,7 @@ Download a file and open it in a browser to see every cell and what it printed, 
 | File | Notebook | Run | What to look for |
 |---|---|---|---|
 | `01_ingest_clean.html` | 01 | Oct 18 | Row counts per table, overlap-month check |
+| `01_cell_G_lawa_cross_check.txt` | 01, cell G only | Nov 9 | UPS + FedEx yearly totals vs LAX airport (LAWA) reports; cargo within 1.7% |
 | `02_features_labels.html` | 02 | Oct 18 | Calendar checks (all 0), coverage 9f, baseline scores |
 | `03_models.html` | 03 (national) | Oct 18 | National models; prepares `t100_model_prepped` |
 | `03b_score_july2026.html` | appendix 03b | Oct 18 | July 2026 frozen check |

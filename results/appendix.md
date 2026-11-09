@@ -39,18 +39,26 @@ The UPS and FedEx slices are 7 and 19 routes in one month: a case study, not a s
 
 ## C. Outside cross-check: LAWA (LAX airport) reports
 
-| | 2021 | 2025 |
-|---|---|---|
-| UPS operations, LAWA vs T-100 | 1,424 vs 1,415 | 2,054 vs 2,046 |
-| UPS freight + mail, LAWA vs T-100 | 90.93M vs ~91.0M lbs | 139.85M vs 142.2M lbs (+1.7%) |
+Notebook 01 cell G, run Nov 9, 2026. Compares T-100 yearly totals with LAWA's airline market share reports
+(arrivals + departures, cargo in + out, all service classes). Saved output:
+[`run_exports/01_cell_G_lawa_cross_check.txt`](../run_exports/01_cell_G_lawa_cross_check.txt).
 
-FedEx cargo is within ~0.7% of LAWA (FedEx flight counts differ ~3.6%). Line for the paper: "Yearly cargo totals match
-LAX airport reports within about 2% for UPS and FedEx." That supports the data being plausible, not the forecast being
-accurate.
+| Carrier | Year | Flights T-100 vs LAWA | Gap | Cargo (M lbs) T-100 vs LAWA | Gap |
+|---|---|---|---|---|---|
+| UPS | 2021 | 1,415 vs 1,424 | -0.6% | 91.03 vs 90.93 | +0.1% |
+| UPS | 2025 | 2,046 vs 2,054 | -0.4% | 142.17 vs 139.85 | +1.7% |
+| FedEx | 2021 | 9,183 vs 10,110 | **-9.2%** | 724.23 vs 720.99 | +0.4% |
+| FedEx | 2025 | 5,643 vs 5,854 | -3.6% | 449.74 vs 446.41 | +0.7% |
 
-**Evidence status:** the comparison code is notebook 01, cell G (UPS); the numbers above are from the Oct 18 run notes.
-The printed output of cell G is **not** in this repo (`run_exports/01_ingest_clean.html` was exported before that cell
-was added). Rerun cell G and save its output (and the FedEx comparison) before citing these numbers in the paper.
+**Line for the paper:** "Yearly cargo totals in T-100 match LAX airport (LAWA) reports within 1.7% for both UPS and
+FedEx in 2021 and 2025. UPS flight counts match within 1%; FedEx flight counts are 3.6-9.2% lower in T-100."
+
+- What we predict is cargo weight, and that is the part that matches closely.
+- We did not look into why FedEx flight counts are lower in T-100. Don't give a reason as fact.
+- This supports the data being plausible. It does not show the forecasts are accurate.
+- Only 2 years and 2 carriers were compared, not every row.
+- The LAWA numbers were typed in from the LAWA PDFs during the Oct 18 work; re-check them against the 2021 and 2025
+  PDFs once before the paper is final.
 
 ## D. Not in the presentation
 

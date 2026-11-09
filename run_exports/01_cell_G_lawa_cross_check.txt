@@ -1,0 +1,14 @@
+Notebook 01, cell G (LAWA cross-check), run on Databricks Free Edition, Nov 9, 2026.
+Code: notebooks/01_ingest_clean.py, cell "G. LAWA cross-check numbers". Reads the saved table t100_segment.
+LAWA numbers: LAWA airline market share reports, https://www.lawa.org/lawa-investor-relations/statistics-for-lax/market-share-statistics
+(cargo converted from short tons at 2,000 lbs/ton).
+
+lawa:pyspark.sql.connect.dataframe.DataFrame = [carrier: string, year: integer ... 2 more fields]
++-------+----+---------------+---------------+-----------+----------------+----------------+-------------+
+|carrier|year|t100_operations|lawa_operations|ops_gap_pct|t100_cargo_M_lbs|lawa_cargo_M_lbs|cargo_gap_pct|
++-------+----+---------------+---------------+-----------+----------------+----------------+-------------+
+|     5X|2021|           1415|           1424|      -0.63|           91.03|           90.93|         0.11|
+|     5X|2025|           2046|           2054|      -0.39|          142.17|          139.85|         1.66|
+|     FX|2021|           9183|          10110|      -9.17|          724.23|          720.99|         0.45|
+|     FX|2025|           5643|           5854|       -3.6|          449.74|          446.41|         0.75|
++-------+----+---------------+---------------+-----------+----------------+----------------+-------------+
