@@ -33,6 +33,9 @@ For Edward and Soliman (paper + slides). "Where" points to what to cite or scree
 | Check against the full grading rubric | Team | This checklist only covers the requirements we've seen (project instructions + items seen Oct 18). Compare the paper and slides with Dr. Woo's actual rubric. |
 | GLR mismatch in the notebook 10 code check | Open (flag it) | GLR 0.1773 vs 03e 0.1807 (2025); unexplained. RF, LR, DT, GBT and baselines matched. Flag it in the paper; no rerun needed. |
 | Export notebook 10 with outputs (HTML) | Done Nov 7 | `run_exports/10_rolling_backtest.html` |
+| LAWA cross-check (UPS + FedEx vs LAX airport reports) | Done Nov 9 | Cargo within 1.7% for both carriers, 2021 and 2025. `results/appendix.md` section C; output in `run_exports/01_cell_G_lawa_cross_check.txt`. |
+| **Confirm the 8 LAWA numbers** | Edward / Soliman | The LAWA numbers typed into notebook 01 cell G came from our Oct 18 reading of LAWA's yearly PDFs. Before the paper is final, open the [2021 and 2025 LAWA reports](https://www.lawa.org/lawa-investor-relations/statistics-for-lax/market-share-statistics) once and confirm the 8 numbers: UPS operations 1,424 / 2,054 and cargo 90.93M / 139.85M lbs; FedEx operations 10,110 / 5,854 and freight 360,496 / 223,204 tons (2021 / 2025). About a 10-minute job. If any differ, tell Daniel. |
+| GLR score varies between runs | Paper (limits) | 2025 WAPE 0.1807 (03e), 0.1773 (notebook 10 check), 0.1782 (cluster); other 4 models reproduced exactly; cause not found. GLR is the weakest model in every run, so no conclusion changes. Suggested line in `results/rolling_backtest.md` / this table. |
 
 ## Suggested slide order (from the results)
 
