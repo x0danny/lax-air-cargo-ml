@@ -1,4 +1,4 @@
-# Rubric checklist (as of Nov 7, 2026)
+# Rubric checklist (as of Nov 9, 2026)
 
 For Edward and Soliman (paper + slides). "Where" points to what to cite or screenshot.
 
@@ -18,6 +18,8 @@ For Edward and Soliman (paper + slides). "Where" points to what to cite or scree
 | spark-submit on the lab cluster (YARN, HDFS) | Done Nov 7 | `spark_submit/`, `scripts/lax_models_submit.py` |
 | Year-by-year backtest 2010-2023 (extra validation) | Done Nov 7 on Databricks (notebook 10) | `results/rolling_backtest.md`, `rolling_backtest/`, `figures/04_rolling_backtest_wape_by_year.png` |
 | GitHub: markdown, ipynb, data directions | Done | this repo (`notebooks/*.ipynb`, `README.md`, `data/README.md`) |
+| Raw data shareable for a rerun | Done Nov 9 | Team's exact files on Google Drive (link in `README.md` and `data/README.md`); setup steps in `README.md` |
+| Notebook outputs saved | Done Nov 9 | `run_exports/` (every main notebook; see `run_exports/README.md`) |
 
 ## Still to do (team)
 

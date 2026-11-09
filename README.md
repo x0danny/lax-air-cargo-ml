@@ -142,6 +142,8 @@ FedEx 2025 and the 12-month average wins all-LAX 2026 and UPS 2026. See [`result
 | 8 | `10_rolling_backtest` | year-by-year backtest 2010-2023 (needs `t100_lax_rows`; about 1 h 40 min on Free Edition; re-running skips saved years) |
 
 Optional: `appendix/03c_cv_tvs_permutation_national` runs the same tools on the **national** RF.
+Appendix order if you run them: 03b, 03c and 03d after 03; 04 after 03b and 03c; 07 after 03e. 03b also needs the
+July 2026 file (see `data/README.md`, section 3).
 
 Free Edition notes: Serverless has no `.cache()` (notebooks save and re-read tables instead); Spark's CV/TVS need
 `SPARKML_TEMP_DFS_PATH` set to a Volume folder (03e and appendix 03c do this).
