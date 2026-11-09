@@ -89,7 +89,15 @@ BTS can revise past data, so a fresh download may differ slightly from what we u
 by Daniel (the 24 T-100 files as `.asc.gz`, about 350 MB in total, plus the four Form 41 `.asc` files, about 47 MB).
 Spark reads the `.gz` files directly, so they can be uploaded to `t100_raw/` as they are.
 
-**Shared copy:** _link to be added_
+**Shared copy (Google Drive, view-only):** <https://drive.google.com/drive/folders/1BztwA-x7Ka_CnKX1P8x16fETiZ78XmKj?usp=sharing>
+
+Inside the `for_team` folder:
+- `t100_raw/` (24 `.asc.gz` files in `domestic_market/`, `domestic_segment/`, `international_segment/`).
+  Upload the three subfolders as they are to `/Volumes/workspace/default/t100_raw/`.
+- `form41_raw/` (4 `.asc` files). Upload to `/Volumes/workspace/default/form41_raw/`.
+
+Upload either the `.gz` files or unzipped `.asc` files to `t100_raw/`, not both: notebook 01 reads every file in each
+subfolder. Each `.gz` file was checked to unzip to exactly the same bytes as the `.asc` file we ran on.
 
 Note: the BTS "T-100" yearly CSV downloads from the TranStats table pages are a different export and are not the
 files this pipeline reads.

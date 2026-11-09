@@ -112,9 +112,11 @@ FedEx 2025 and the 12-month average wins all-LAX 2026 and UPS 2026. See [`result
 
 ### A. Data engineering + models on Databricks (Free Edition)
 
-1. **Get the data.** Follow [`data/README.md`](data/README.md): download the 24 BTS zip files in a browser, unzip them,
-   run `bash scripts/t100_setup.sh` to sort them into `domestic_segment/`, `domestic_market/`, `international_segment/`
-   and print the size report.
+1. **Get the data.** Easiest: download the team's exact copies from [Google Drive](https://drive.google.com/drive/folders/1BztwA-x7Ka_CnKX1P8x16fETiZ78XmKj?usp=sharing) (`for_team/t100_raw/`,
+   already sorted into the three folders, 351 MB zipped; `for_team/form41_raw/` for notebook 06).
+   Or download fresh from BTS: follow [`data/README.md`](data/README.md) (24 zip files, unzip, then
+   `bash scripts/t100_setup.sh` sorts them and prints the size report). BTS can revise old data, so a fresh download
+   may differ slightly from what we ran.
 2. **Upload** the three folders to a Databricks Volume: `/Volumes/workspace/default/t100_raw/`.
 3. **Import** the `.py` notebooks (Workspace > Import > File). Run them **in this order**:
 
@@ -179,4 +181,5 @@ Random Forest 0.1035 vs 0.1038, GBT and GLR differ more. The causes of the diffe
 
 Bureau of Transportation Statistics, T-100 Data Bank 28DS / 28DM / 28IS (World Area Code versions):
 <https://www.bts.gov/airline-data-downloads>. Form 41 Schedule P-5.2 (cost layer): BTS Data Bank 10 archives.
+The team's original copies of all files used: <https://drive.google.com/drive/folders/1BztwA-x7Ka_CnKX1P8x16fETiZ78XmKj?usp=sharing>.
 No UPS or FedEx internal data is used anywhere in this project.
