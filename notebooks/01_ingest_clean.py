@@ -392,20 +392,30 @@ hubs = ["SDF", "ONT", "PHL", "RFD"]
 
 # COMMAND ----------
 
-# G. LAWA cross-check numbers (UPS at LAX, both directions, all service classes).
-#    LAWA 2021: 1,424 operations, 90.93M lbs cargo. LAWA 2025: 2,054 operations, 139.85M lbs (33,317.5 freight tons
-#    + 36,606.7 mail tons). Only these yearly totals are compared, not every row.
+# G. LAWA cross-check numbers (UPS and FedEx at LAX, both directions, all service classes).
+#    Source: LAWA airline market share reports (yearly totals, arrivals + departures, cargo in + out).
+#    https://www.lawa.org/lawa-investor-relations/statistics-for-lax/market-share-statistics
+#    LAWA reports cargo in short tons (2,000 lbs). Freight + mail tons, converted to lbs:
+#      UPS   2021: 1,424 operations,  90.93M lbs.  2025: 2,054 operations, 139.85M lbs (33,317.5 + 36,606.7 tons).
+#      FedEx 2021: 10,110 operations, 360,496 freight tons = 720.99M lbs.
+#            2025: 5,854 operations, 223,204 freight tons = 446.41M lbs. (FedEx mail shows ~0 in LAWA and T-100.)
+#    Only these yearly totals are compared, not every row.
+lawa = spark.createDataFrame(
+    [("5X", 2021, 1424, 90.93), ("5X", 2025, 2054, 139.85),
+     ("FX", 2021, 10110, 720.99), ("FX", 2025, 5854, 446.41)],
+    "carrier string, year int, lawa_operations int, lawa_cargo_M_lbs double")
 (spark.table("t100_segment")
- .filter((F.col("carrier") == "5X") & ((F.col("origin") == "LAX") | (F.col("dest") == "LAX"))
+ .filter(F.col("carrier").isin("5X", "FX") & ((F.col("origin") == "LAX") | (F.col("dest") == "LAX"))
          & F.col("year").isin(2021, 2025))
- .groupBy("year")
+ .groupBy("carrier", "year")
  .agg(F.sum("departures_performed").alias("t100_operations"),
       F.round(F.sum("weight_lbs") / 1e6, 2).alias("t100_cargo_M_lbs"))
- .withColumn("lawa_operations", F.when(F.col("year") == 2021, 1424).otherwise(2054))
- .withColumn("lawa_cargo_M_lbs", F.when(F.col("year") == 2021, 90.93).otherwise(139.85))
+ .join(lawa, ["carrier", "year"])
  .withColumn("ops_gap_pct", F.round((F.col("t100_operations") / F.col("lawa_operations") - 1) * 100, 2))
  .withColumn("cargo_gap_pct", F.round((F.col("t100_cargo_M_lbs") / F.col("lawa_cargo_M_lbs") - 1) * 100, 2))
- .orderBy("year").show())
+ .select("carrier", "year", "t100_operations", "lawa_operations", "ops_gap_pct",
+         "t100_cargo_M_lbs", "lawa_cargo_M_lbs", "cargo_gap_pct")
+ .orderBy("carrier", "year").show())
 
 # COMMAND ----------
 
