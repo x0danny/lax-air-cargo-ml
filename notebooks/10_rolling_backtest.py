@@ -47,6 +47,7 @@ from pyspark.ml.regression import (LinearRegression, GeneralizedLinearRegression
 YEARS = list(range(2010, 2024))   # evaluation years. e.g. [2010, 2011] to test, or range(2010, 2017) for a chunk
 RUN_CODE_CHECK = True             # Step 2: re-run 03e's original setup first; must reproduce 03e
 FIG_DIR = "/Volumes/workspace/default/t100_raw/figures/"
+dbutils.fs.mkdirs(FIG_DIR)   # creates the folder if it is missing (does nothing if it exists)
 
 SEED = 42
 SEEDS = [42, 1, 2]

@@ -35,6 +35,7 @@ from pyspark.sql import functions as F
 
 CARRIER, ORIGIN, DEST = "5X", "LAX", "SDF"     # change these to look at another route, e.g. "FX", "LAX", "MEM"
 OUT_DIR = "/Volumes/workspace/default/t100_raw/figures/"   # where the CSV and chart get saved
+dbutils.fs.mkdirs(OUT_DIR)   # creates the folder if it is missing (does nothing if it exists)
 M = 1e6
 PERIOD = {"validate": "2024 (picks settings)", "test": "2025 (test)", "demo_2026": "2026 Jan-Jun"}
 BASELINES = ["last_month", "avg_12_months", "same_month_last_year"]

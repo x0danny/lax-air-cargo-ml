@@ -117,7 +117,17 @@ FedEx 2025 and the 12-month average wins all-LAX 2026 and UPS 2026. See [`result
    Or download fresh from BTS: follow [`data/README.md`](data/README.md) (24 zip files, unzip, then
    `bash scripts/t100_setup.sh` sorts them and prints the size report). BTS can revise old data, so a fresh download
    may differ slightly from what we ran.
-2. **Upload** the three folders to a Databricks Volume: `/Volumes/workspace/default/t100_raw/`.
+2. **Set up Databricks (once).** In a new SQL cell or the SQL editor run:
+   ```sql
+   CREATE VOLUME IF NOT EXISTS workspace.default.t100_raw;
+   CREATE VOLUME IF NOT EXISTS workspace.default.form41_raw;
+   ```
+   (Or in the UI: Catalog > `workspace` > `default` > Create > Volume.) Then upload:
+   - the three T-100 folders (`domestic_market/`, `domestic_segment/`, `international_segment/`) into the `t100_raw` volume
+   - the four Form 41 `.asc` files into the `form41_raw` volume (only needed for notebook 06)
+
+   The notebooks create their working folders inside `t100_raw` on their own (`figures/` for charts and exports,
+   `tmp_ml/` for CV/TVS). All tables are saved to `workspace.default`. Every notebook runs on Serverless compute.
 3. **Import** the `.py` notebooks (Workspace > Import > File). Run them **in this order**:
 
 | Order | Notebook | Saves |
