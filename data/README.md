@@ -86,7 +86,7 @@ data stays frozen at June 2026).
 ## 4. The team's original files (exact copies of what we ran)
 
 BTS can revise past data, so a fresh download may differ slightly from what we used. The original downloads are kept
-by Daniel (the 24 T-100 files as `.asc.gz`, about 0.4 GB in total, plus the four Form 41 `.asc` files).
+by Daniel (the 24 T-100 files as `.asc.gz`, about 350 MB in total, plus the four Form 41 `.asc` files, about 47 MB).
 Spark reads the `.gz` files directly, so they can be uploaded to `t100_raw/` as they are.
 
 **Shared copy:** _link to be added_
