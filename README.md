@@ -143,7 +143,9 @@ FedEx 2025 and the 12-month average wins all-LAX 2026 and UPS 2026. See [`result
 
 Optional: `appendix/03c_cv_tvs_permutation_national` runs the same tools on the **national** RF.
 Appendix order if you run them: 03b, 03c and 03d after 03; 04 after 03b and 03c; 07 after 03e. 03b also needs the
-July 2026 file (see `data/README.md`, section 3).
+July 2026 file (see `data/README.md`, section 3) and the table `t100_forecast_jul2026_oct17`, which 03's Step 0 creates
+only when an earlier 03 run already exists. On a fresh workspace, run 03 twice to get it. That rerun is no longer a
+blind check (July is already public), so the saved Oct 17 result in `run_exports/03b_score_july2026.html` is the one to cite.
 
 Free Edition notes: Serverless has no `.cache()` (notebooks save and re-read tables instead); Spark's CV/TVS need
 `SPARKML_TEMP_DFS_PATH` set to a Volume folder (03e and appendix 03c do this).
