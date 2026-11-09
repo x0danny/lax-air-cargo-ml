@@ -56,15 +56,43 @@ number stayed the same). It does not show a package's full journey or final dest
 
 ## 2. Form 41, Schedule P-5.2 (cost layer, notebook 06 only)
 
-BTS "Data Bank 10" (DB10) archive files, 2018-2025, pipe-separated, no header:
-`db10.201801.201912.asc`, ... , `db10.202401.202512.asc` (4 files, 1,070,800 lines). Upload them to
-`/Volumes/workspace/default/form41_raw/`. Notebook 06 keeps only P-5.2 (aircraft operating expenses by aircraft type).
+**Where:** the BTS **"Form 41 Financial DB10"** data page on bts.gov. Download the four ZIP archives labeled
+**December 2019, December 2021, December 2023 and December 2025**:
+
+| Coverage | Download link label | File inside the ZIP |
+|---|---|---|
+| 2018-2019 | December 2019 | `db10.201801.201912.asc` |
+| 2020-2021 | December 2021 | `db10.202001.202112.asc` |
+| 2022-2023 | December 2023 | `db10.202201.202312.asc` |
+| 2024-2025 | December 2025 | `db10.202401.202512.asc` |
+
+**Steps:**
+1. Download those four ZIPs only. Each covers two years; adding the in-between quarterly downloads could
+   introduce overlapping records.
+2. Unzip them and keep the four `.asc` files (pipe-separated, no header).
+3. Upload the `.asc` files to the Databricks volume folder `/Volumes/workspace/default/form41_raw/`.
+4. In notebook 06, `FORM41_PATH = "/Volumes/workspace/default/form41_raw/"` must point to that folder.
+5. Notebook 06 keeps only Schedule P-5.2 rows (`sched_type = "P"`, `sched_num = "05"`, `sched_sub = "2"`).
+
+The links currently on the BTS page were checked to point to these files, but their contents were not compared
+with our original copies. BTS can revise data, so for an exact match use the team's original files (section 4).
 
 ## 3. July 2026 check (appendix notebook 03b only)
 
 The BTS 28DS file released Oct 2, 2026 (`DB28SEG.DD.WAC.202508.202607.REL01.02OCT2026.zip`, Aug 2025 - Jul 2026).
 Upload it to `/Volumes/workspace/default/t100_raw/july_check/domestic_segment/`, **not** the main folder (training
 data stays frozen at June 2026).
+
+## 4. The team's original files (exact copies of what we ran)
+
+BTS can revise past data, so a fresh download may differ slightly from what we used. The original downloads are kept
+by Daniel (the 24 T-100 files as `.asc.gz`, about 0.4 GB in total, plus the four Form 41 `.asc` files).
+Spark reads the `.gz` files directly, so they can be uploaded to `t100_raw/` as they are.
+
+**Shared copy:** _link to be added_
+
+Note: the BTS "T-100" yearly CSV downloads from the TranStats table pages are a different export and are not the
+files this pipeline reads.
 
 ## Outside cross-checks used (not loaded into Spark)
 
