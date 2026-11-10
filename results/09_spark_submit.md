@@ -45,8 +45,10 @@ Train 6,441 (UPS 1,323 / FedEx 5,118, 242 routes); scoring 323 / 354 / 150. 2025
 | same as last month | 0.1128 | 0.1128 | 0.1059 | 0.1059 |
 | 12-month average | 0.1537 | 0.1537 | 0.0866 | 0.0866 |
 
-- **Decision Tree and Linear Regression have no randomness and match to 4 decimals.** That is consistent with the cluster
-  running the same pipeline on the same rows. It does **not** prove identical execution.
+- **Decision Tree and Linear Regression matched to 4 decimals.** That is consistent with the cluster running the same
+  pipeline on the same rows. It does **not** prove identical execution. Models without a random seed are not guaranteed
+  to match across environments (different Spark versions can use different solvers and numeric details), so don't
+  explain the match as "they have no randomness"; report it as an observed match.
 - RF is within 0.001. GBT and GLR differ more. **The causes were not isolated.** Possible causes include random
   subsampling / partitioning and solver differences between Spark 3.5 and 4.2, but none of these was tested.
 - Safe summary: "The job ran successfully on YARN, the reported data checks matched, and the forecasting results were
