@@ -93,8 +93,19 @@ FedEx in 2021 and 2025. UPS flight counts match within 1%; FedEx flight counts a
 - We did not look into why FedEx flight counts are lower in T-100. Don't give a reason as fact.
 - This supports the data being plausible. It does not show the forecasts are accurate.
 - Only 2 years and 2 carriers were compared, not every row.
-- The LAWA numbers were typed in from the LAWA PDFs during the Oct 18 work; re-check them against the 2021 and 2025
-  PDFs once before the paper is final.
+- The 8 LAWA numbers typed into cell G were **confirmed against the LAWA PDFs on Nov 9, 2026** (all match):
+
+  | | 2021 report (Jan-Dec) | 2025 report (Jan-Dec) |
+  |---|---|---|
+  | UPS revenue-related operations | 1,424 | 2,054 |
+  | UPS air freight + air mail (tons) | 37,376.2 + 8,086.9 = 45,463.1 (= 90.93M lbs) | 33,317.5 + 36,606.7 = 69,924.2 (= 139.85M lbs) |
+  | FedEx revenue-related operations | 10,110 | 5,854 |
+  | FedEx air freight (tons); air mail | 360,496.3 (= 720.99M lbs); 0.0 | 223,203.6 (= 446.41M lbs); 0.0 |
+
+  Tons x 2,000 = lbs. Sources: LAWA "LAX Airline Market Share Summary for January 2021 to December 2021"
+  (<https://devd.lawa.org/sites/lawa/files/documents/airlshare%202021.pdf>) and "... January 2025 to December 2025"
+  (<https://www.lawa.org/sites/lawa/files/2026-01/airlshare.pdf>), both linked from LAWA's market share statistics page.
+  Cell G used 223,204 tons for FedEx 2025 (the 223,203.6 figure rounded); the result is 446.41M lbs either way.
 
 ## D. Not in the presentation
 
