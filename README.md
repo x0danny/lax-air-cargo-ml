@@ -23,6 +23,8 @@ Edward Salame, Soliman Wahab, Daniel Ramirez
 
 Detailed results: [`results/`](results/). Words we can and can't use: [`docs/WORDING_RULES.md`](docs/WORDING_RULES.md).
 
+**Team: start here ->** [`docs/TEAM_BRIEFING.md`](docs/TEAM_BRIEFING.md) (what we built, how we got here, results to cite, next steps for the paper and slides).
+
 ---
 
 ## How the pipeline fits together
@@ -102,7 +104,7 @@ FedEx 2025 and the 12-month average wins all-LAX 2026 and UPS 2026. See [`result
 | [`spark_submit/`](spark_submit/) | Evidence from the lab cluster run: `run.log`, `model_scores_csv/`, `predictions_csv/`. |
 | [`data/`](data/) | `lax_rows.parquet` (the 7,268 model-ready LAX rows, 1.8 MB), `size_report.txt`, and [download directions](data/README.md). Raw BTS data is **not** committed (2.58 GB). |
 | [`results/`](results/) | Results write-ups for the paper and slides. |
-| [`docs/`](docs/) | `WORDING_RULES.md` (say this / not this), `RUBRIC_CHECKLIST.md` (what's done, what's left). |
+| [`docs/`](docs/) | `TEAM_BRIEFING.md` (team briefing + next steps), `WORDING_RULES.md` (say this / not this), `RUBRIC_CHECKLIST.md` (what's done, what's left). |
 | [`figures/`](figures/) | Charts. Two data charts + the notebook 08 SDF forecast chart are for the main slides; four are from the **national** model (appendix only). See [`figures/README.md`](figures/README.md). |
 | [`run_exports/`](run_exports/) | HTML exports of Databricks runs **with printed outputs** (01, 02, 03, 03b, 03c, 04 from Oct 18; 03e, 06, 08, 09, 10 from the final runs). See [`run_exports/README.md`](run_exports/README.md).. Download and open in a browser. |
 
