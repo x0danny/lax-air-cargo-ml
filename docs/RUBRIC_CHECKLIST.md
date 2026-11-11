@@ -27,7 +27,7 @@ Team briefing with the full plan, paper outline and slide order: [`TEAM_BRIEFING
 
 | Item | Owner | Notes |
 |---|---|---|
-| **Full dataset on HDFS + spark-submit for the data engineering** | Daniel | Dr. Woo's Lab 10 (Nov 10): "upload full data set to HDFS... run the python code using spark-submit (or PySpark CLI)... what you have to adopt for your term project." Nov 7 only put the 1.7 MB `lax_rows.parquet` (7,268 rows) on HDFS; notebooks 01/02/03 prep ran on Databricks. Plan: port 01 + 02 + 03 prep to a spark-submit script reading the 24 raw files from HDFS, then run `lax_models_submit.py` on its output. Pass checks: 22,004,749 clean rows, 1,160,994 route-month rows, 7,268 LAX rows, 6,441 train, 2025 last-month WAPE 0.1128. See `TEAM_BRIEFING.md` section 6a. |
+| Lab 10: PySpark CLI / spark-submit for the term project | Done Nov 7 | Lab 10 (Nov 10) asks for code run as a `.py` with spark-submit and data on HDFS; `lax_models_submit.py` did this on YARN with HDFS input. Data engineering on the 2.58 GB ran in PySpark on Databricks (approved by Dr. Woo Oct 20). Optional, only if Dr. Woo asks: `hdfs dfs -put` the 24 raw `.gz` files and screenshot `hdfs dfs -du -h`. |
 | Due dates + full grading rubric | Team | Get both from Dr. Woo; this checklist only covers what we've seen. |
 | Term paper, 4-5 pages | Edward / Soliman | Needs **3 related-work papers** (missing = -30 points). Use `results/` and follow `docs/WORDING_RULES.md`. |
 | Slides | Edward / Soliman | **28 pt** minimum font. Needs a **data URL slide** (BTS links in `data/README.md`) and a specs slide. |

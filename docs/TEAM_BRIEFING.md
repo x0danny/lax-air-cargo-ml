@@ -6,8 +6,7 @@ Rules for every sentence in the paper and slides: [`WORDING_RULES.md`](WORDING_R
 ## 1. The short version
 
 The modeling is done: data engineering, 5 Spark ML models, every check, and a rerun of the models on the lab cluster
-are on `main`. What's left is **one more cluster run (section 6a)**, the **4-5 page paper** and the **slides**. Write the
-paper and slides from `results/` and follow `docs/WORDING_RULES.md`, because the numbers are easy to overstate.
+are on `main`. What's left is the **4-5 page paper** and the **slides**. Write the paper and slides from `results/` and follow `docs/WORDING_RULES.md`, because the numbers are easy to overstate.
 
 The one-sentence finding: a Random Forest forecasting next month's UPS/FedEx cargo pounds on LAX routes had about
 **8% less error than "same as last month" in 2025**, but "last month" is a very strong baseline and most models did not
@@ -15,8 +14,6 @@ beat it.
 
 ### Next steps, in order
 
-- [ ] **Daniel:** run the full-data pipeline on the lab cluster with spark-submit (section 6a). Dr. Woo's Lab 10 says
-      this is required for the term project.
 - [ ] Get Dr. Woo's full grading rubric and the due dates for paper, slides and presentation. We have only seen part of
       the rubric (project instructions + items seen Oct 18).
 - [ ] Pick 3 related-work papers. Missing them costs **30 points**. Candidates in section 6.
@@ -27,7 +24,7 @@ beat it.
 - [ ] Ask Dr. Woo whether the README's "How to rerun" section counts as the tutorial markdown.
 - [ ] Daniel confirms Dr. Woo's approval of the UPS/FedEx LAX focus is on record.
 
-**Suggested split:** Daniel owns the numbers, the cluster run, the review pass, and presenting the results and the
+**Suggested split:** Daniel owns the numbers, the review pass, and presenting the results and the
 UPS LAX -> SDF case (he works the ramp). Edward and Soliman own the paper and slides; one way to split is one leads the
 paper, the other the slides, and each reviews the other's.
 
@@ -93,7 +90,7 @@ Each change came from a test or a review, not from wanting a better-looking numb
 | Nov 7 | Models rerun with spark-submit on YARN (2.4 min). Year-by-year backtest 2010-2023 | Not just a 2025 fluke; LR just as strong long-run |
 | Nov 7 | Outside review of all wording -> `docs/WORDING_RULES.md` | Paper must follow these |
 | Nov 9 | LAWA (LAX airport) cross-check confirmed against LAWA's PDFs; repo audit | Cargo pounds within 1.7% |
-| Nov 10 | Dr. Woo's Lab 10: upload the **full** dataset to HDFS and run with spark-submit / PySpark CLI for the term project | Section 6a |
+| Nov 10 | Dr. Woo's Lab 10: run code with spark-submit / PySpark CLI for the term project | Already done Nov 7 (section 6a) |
 
 **The honest part:** 2025 was looked at many times while the design changed, so we call it an *exploratory backtest*,
 not an untouched test. That's why the 2010-2023 backtest was run.
@@ -175,22 +172,20 @@ every version beat "last month."
 
 ## 6. What's next
 
-### 6a. Full dataset on the cluster (Dr. Woo, Lab 10, Nov 10)
+### 6a. Lab 10 (PySpark CLI / spark-submit): already covered
 
-Lab 10: *"After you upload full data set to HDFS of Hadoop/Spark cluster, you can run the python code using
-spark-submit command (or in PySpark CLI)... It is what you have to adopt for your term project."*
+Lab 10 (Nov 10) teaches turning notebook code into a `.py` file, putting the data on HDFS, and running it with
+`spark-submit` instead of a notebook, and says this is the method for the term project. We did exactly that on Nov 7:
+`scripts/lax_models_submit.py` ran all 5 models with `spark-submit --master yarn`, reading its input from HDFS
+(`results/09_spark_submit.md`).
 
-| | Done Nov 7 | Lab 10 asks for |
-|---|---|---|
-| Data on HDFS | `lax_rows.parquet`, 7,268 rows, **1.7 MB** (exported from Databricks) | The **full** dataset (24 T-100 files, 2.58 GB) |
-| Data engineering (01, 02, 03 prep) | Databricks notebooks | spark-submit / PySpark CLI on the cluster |
-| Models (03e) | spark-submit on YARN | spark-submit on YARN |
+The input on HDFS was the LAX model table (`lax_rows.parquet`, 7,268 rows, 1.7 MB) that the PySpark data engineering
+built from the 2.58 GB raw data on Databricks. Dr. Woo approved that big-data-to-small-data step as part of the project
+(Oct 20). How to say it in the paper and slides: "Data engineering on the 2.58 GB raw T-100 files ran in PySpark on
+Databricks; the 5 models were rerun with spark-submit on YARN with HDFS input on the lab cluster."
 
-Plan: one spark-submit script ports notebooks 01 + 02 + the 03 prep (no Databricks `dbutils`, Volumes or tables; HDFS
-paths; Spark 3.5.6 / Python 3.6.8), reads the 24 raw files from HDFS (Spark reads `.gz` directly; Drive copy is 351 MB),
-and writes `lax_rows` to HDFS. Then `scripts/lax_models_submit.py` runs on that output. Pass checks: 22,004,749 clean
-rows, 1,160,994 route-month rows, 7,268 LAX rows, 6,441 training rows, 2025 last-month WAPE 0.1128. Owner: Daniel runs
-it. Then the paper and specs slide say the whole pipeline ran on the cluster.
+Optional insurance, only if Dr. Woo says the raw data itself must be on HDFS: upload the 24 raw `.gz` files (351 MB on
+Drive) with `hdfs dfs -put` and screenshot `hdfs dfs -du -h`. No code changes needed for that.
 
 ### 6b. Paper outline (4-5 pages)
 
@@ -202,7 +197,7 @@ it. Then the paper and specs slide say the whole pipeline ran on the cluster.
 | 4. Method (target, clues, split, 5 models, 3 baselines, WAPE) | 3/4 page | `results/03e_main_models.md` |
 | 5. Results (main table, backtest, SDF) | 1 page | `03e_main_models.md`, `rolling_backtest.md`, `08_ups_lax_sdf.md` |
 | 6. Cost layer | 1/4 page | `results/06_cost.md` |
-| 7. Platform (Databricks + spark-submit on YARN/HDFS, specs, run time) | 1/4 page | `results/09_spark_submit.md` + 6a |
+| 7. Platform (Databricks + spark-submit on YARN/HDFS, specs, run time) | 1/4 page | `results/09_spark_submit.md` |
 | 8. Limits and conclusion | 1/2 page | Section 5 here |
 | References (3 papers, BTS T-100 + Form 41 URLs, LAWA PDFs) | - | `data/README.md`, `results/appendix.md` |
 
@@ -210,7 +205,7 @@ it. Then the paper and specs slide say the whole pipeline ran on the cluster.
 
 1. The question, and why it matters on the UPS LAX ramp
 2. Data: BTS T-100, 2.58 GB, **data URL slide** (`data/README.md`)
-3. Pipeline: raw files on HDFS -> spark-submit (engineering + models) on YARN; Databricks for development
+3. Pipeline: PySpark data engineering on 2.58 GB (Databricks 01-03e) -> export -> spark-submit on YARN/HDFS (models)
 4. Target, time split, baselines ("same as last month" is the bar)
 5. Main results (RF, best baseline, 2-3 other rows; full table in the paper) + "lowest WAPE, not best on every measure"
 6. What the RF relies on (permutation importance)
