@@ -1,0 +1,49 @@
+model,period,slice,wape,pct_less_error_than_last_month
+Random Forest,2025,both,0.1038,8.0
+Random Forest,2025,UPS,0.1144,17.6
+Random Forest,2025,FedEx,0.1005,3.9
+Random Forest,2026 H1,both,0.0832,21.4
+Random Forest,2026 H1,UPS,0.0879,21.9
+Random Forest,2026 H1,FedEx,0.0817,21.2
+Decision Tree,2025,both,0.1288,-14.2
+Decision Tree,2025,UPS,0.1589,-14.4
+Decision Tree,2025,FedEx,0.1194,-14.1
+Decision Tree,2026 H1,both,0.1288,-21.6
+Decision Tree,2026 H1,UPS,0.1647,-46.4
+Decision Tree,2026 H1,FedEx,0.117,-12.8
+Gradient-Boosted Trees,2025,both,0.1404,-24.5
+Gradient-Boosted Trees,2025,UPS,0.1743,-25.5
+Gradient-Boosted Trees,2025,FedEx,0.1297,-24.0
+Gradient-Boosted Trees,2026 H1,both,0.1251,-18.1
+Gradient-Boosted Trees,2026 H1,UPS,0.128,-13.8
+Gradient-Boosted Trees,2026 H1,FedEx,0.1241,-19.7
+Linear Regression,2025,both,0.1416,-25.5
+Linear Regression,2025,UPS,0.1665,-19.9
+Linear Regression,2025,FedEx,0.1338,-27.9
+Linear Regression,2026 H1,both,0.102,3.7
+Linear Regression,2026 H1,UPS,0.0911,19.0
+Linear Regression,2026 H1,FedEx,0.1055,-1.7
+GLR (Poisson),2025,both,0.1807,-60.2
+GLR (Poisson),2025,UPS,0.2772,-99.6
+GLR (Poisson),2025,FedEx,0.1503,-43.7
+GLR (Poisson),2026 H1,both,0.1637,-54.6
+GLR (Poisson),2026 H1,UPS,0.2439,-116.8
+GLR (Poisson),2026 H1,FedEx,0.1373,-32.4
+same as last month,2025,both,0.1128,0.0
+same as last month,2025,UPS,0.1389,0.0
+same as last month,2025,FedEx,0.1046,0.0
+same as last month,2026 H1,both,0.1059,0.0
+same as last month,2026 H1,UPS,0.1125,0.0
+same as last month,2026 H1,FedEx,0.1037,0.0
+12-month average,2025,both,0.1537,-36.3
+12-month average,2025,UPS,0.154,-10.9
+12-month average,2025,FedEx,0.1536,-46.8
+12-month average,2026 H1,both,0.0866,18.2
+12-month average,2026 H1,UPS,0.0854,24.1
+12-month average,2026 H1,FedEx,0.087,16.1
+same month last year,2025,both,0.2759,-144.6
+same month last year,2025,UPS,0.301,-116.7
+same month last year,2025,FedEx,0.268,-156.2
+same month last year,2026 H1,both,0.1169,-10.4
+same month last year,2026 H1,UPS,0.1228,-9.2
+same month last year,2026 H1,FedEx,0.115,-10.9

@@ -1,0 +1,6 @@
+Clue,WAPE goes up by,% of base error,UPS,FedEx
+Month of year (which month we're predicting),+0.0108,10.6%,+0.0132,+0.0101
+Same month last year (wt_lag12),+0.0108,10.6%,+0.0259,+0.0060
+Running hot/cold vs 12-month average (wt_vs_avg12),+0.0020,2.0%,+0.0124,-0.0013
+Last month (wt_lag1),+0.0019,1.8%,+0.0064,+0.0005
+Origin airport,+0.0015,1.5%,,

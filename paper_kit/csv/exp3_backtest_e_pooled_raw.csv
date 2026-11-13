@@ -1,0 +1,9 @@
+model,rows,WAPE,RMSE_k_lbs,vs_last_month_pct
+Linear Regression,4280,0.0894,458.5,25.2
+Random Forest,4280,0.0901,492.5,24.5
+Gradient-Boosted Trees,4280,0.097,506.6,18.8
+avg_12_months,4280,0.0984,528.8,17.6
+Decision Tree,4280,0.1005,529.7,15.8
+last_month,4280,0.1194,610.5,0.0
+same_month_last_year,4280,0.1208,645.6,-1.1
+Generalized Linear Regression,4280,0.1288,681.3,-7.9

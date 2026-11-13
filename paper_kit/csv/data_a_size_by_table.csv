@@ -1,0 +1,5 @@
+table,files,gb,raw_rows,clean_rows,first_month,last_month
+domestic_segment,8,1.449,11517179,11285548,1990-01,2026-06
+domestic_market,8,0.747,8007255,7878931,1990-01,2026-06
+international_segment,8,0.380,2896522,2840270,1990-01,2026-06
+TOTAL,24,2.576,22420956,22004749,1990-01,2026-06

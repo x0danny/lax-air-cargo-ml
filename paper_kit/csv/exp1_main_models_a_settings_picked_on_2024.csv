@@ -1,0 +1,6 @@
+Model,Winning setting,2024 WAPE
+Linear Regression,regParam 0,0.1416
+Generalized Linear Regression,"Poisson family, log link (Tweedie failed to run: ""Failed to find a default value for link""; log-Gaussian 0.6196)",0.1712
+Decision Tree,"depth 8, min 10 rows per leaf",0.1175
+Random Forest,"depth 8, min 10 rows per leaf (depth 10 = 0.1067)",0.1066
+Gradient-Boosted Trees,depth 6,0.1220

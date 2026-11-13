@@ -1,0 +1,9 @@
+method,beats_last_month,beats_last_month_every_seed,beats_12mo_avg,beats_same_month_last_year,lowest_of_all_8,median_yearly_pct_vs_last_month
+Linear Regression,14,14,13,13,9,28.8
+Generalized Linear Regression,5,5,0,5,0,-10.1
+Decision Tree,14,14,6,9,0,15.4
+Random Forest,14,14,12,11,4,26.7
+Gradient-Boosted Trees,12,12,8,10,0,21.1
+last_month,0,0,2,6,0,0.0
+same_month_last_year,8,8,3,0,1,10.3
+avg_12_months,12,12,0,11,0,21.2

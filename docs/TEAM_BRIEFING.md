@@ -1,6 +1,7 @@
 # Team 2 briefing: LAX air cargo ML - what we built and what's next
 
 For Edward and Soliman (as of Nov 10, 2026). Every number here comes from `results/` and `run_exports/`.
+**All results as CSV files, grouped by the 4 experiments: [`paper_kit/`](../paper_kit/README.md).**
 Rules for every sentence in the paper and slides: [`WORDING_RULES.md`](WORDING_RULES.md).
 
 ## 1. The short version

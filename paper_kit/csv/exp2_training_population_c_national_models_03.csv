@@ -1,0 +1,7 @@
+Model,WAPE,RMSE (k lbs),vs last month
+Random Forest (depth 10),0.1766,483.5,+10.0%
+GLR (Poisson),0.1827,484.8,+6.9%
+GBT (depth 4),0.1836,481.3,+6.5%
+Decision Tree (depth 6),0.1844,504.3,+6.1%
+Linear Regression,0.1989,497.4,-1.4%
+same as last month,0.1963,554.2,-

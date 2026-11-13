@@ -1,0 +1,7 @@
+Version,What changes vs the main setup (4),Training rows,2025 both [best-worst seed],2025 UPS,2025 FedEx,2026 H1 both
+1 National,Training population,"1,048,094",0.1038 [0.1006-0.1065],0.1116,0.1013,0.0765
+"2 UPS+FedEx, all airports",Training population,"395,448",0.1032 [0.1007-0.1048],0.1063,0.1022,0.0757
+3 All carriers at LAX,Training population,"39,158",0.0990 [0.0980-0.0995],0.1184,0.0929,0.0799
+4 UPS+FedEx at LAX (main),-,"6,441",0.1038 [0.1018-0.1058],0.1144,0.1005,0.0832
+"5 Same rows as 4, without 4 wider-total clues",Clue set (not population),"6,441",0.1000 [0.0995-0.1005],0.1191,0.0940,0.0786
+same as last month,,,0.1128,0.1389,0.1046,0.1059

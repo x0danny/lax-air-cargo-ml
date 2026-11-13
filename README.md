@@ -23,7 +23,7 @@ Edward Salame, Soliman Wahab, Daniel Ramirez
 
 Detailed results: [`results/`](results/). Words we can and can't use: [`docs/WORDING_RULES.md`](docs/WORDING_RULES.md).
 
-**Team: start here ->** [`docs/TEAM_BRIEFING.md`](docs/TEAM_BRIEFING.md) (what we built, how we got here, results to cite, next steps for the paper and slides).
+**Team: start here ->** [`docs/TEAM_BRIEFING.md`](docs/TEAM_BRIEFING.md) (what we built, how we got here, results to cite, next steps for the paper and slides). Every result as a CSV, by experiment: [`paper_kit/`](paper_kit/).
 
 ---
 

@@ -1,0 +1,8 @@
+Model,2025 cluster,2025 Databricks,2026 cluster,2026 Databricks
+Random Forest,0.1035 (+8.3%),0.1038 (+8.0%),0.0823 (+22.3%),0.0832 (+21.4%)
+Decision Tree,0.1288,0.1288,0.1288,0.1288
+Linear Regression,0.1416,0.1416,0.1020,0.1020
+GBT,0.1440,0.1404,0.1303,0.1251
+GLR (Poisson),0.1782,0.1807,0.1626,0.1637
+same as last month,0.1128,0.1128,0.1059,0.1059
+12-month average,0.1537,0.1537,0.0866,0.0866

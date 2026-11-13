@@ -1,0 +1,9 @@
+Method,2024 (picks settings),2025 test,2026 Jan-Jun
+Same as last month,12.50%,10.18%,8.00%
+12-month average,36.77%,15.81%,6.72%
+Same month last year,43.46%,37.88%,10.11%
+Random Forest (3-seed avg; seed range),13.76% (13.5-14.0),7.83% (7.5-8.1),7.43% (7.3-7.7)
+Linear Regression,24.17%,13.24%,5.93%
+Decision Tree,12.74%,13.25%,16.00%
+GBT (3-seed avg; seed range),13.51% (10.9-15.1),15.43% (12.4-17.6),12.51% (8.6-15.9)
+GLR (Poisson),29.26%,29.39%,28.32%

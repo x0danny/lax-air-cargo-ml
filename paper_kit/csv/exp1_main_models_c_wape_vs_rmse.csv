@@ -1,0 +1,6 @@
+Comparison,WAPE winner,RMSE winner
+All LAX 2025,RF 10.35% vs last month 11.28%,RF 320.1k vs 331.7k
+UPS 2025,RF 11.8% vs 13.9%,RF 240.4k vs 299.5k
+FedEx 2025,RF 9.89% vs 10.46%,last month 348.6k vs RF 357.5k
+All LAX 2026,RF 8.23%,12-month avg 281.9k vs RF 316.4k
+UPS 2026,12-month avg 8.54% vs RF 8.73%,12-month avg 194.0k vs RF 232.5k

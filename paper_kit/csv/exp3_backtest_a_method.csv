@@ -1,0 +1,5 @@
+Step (example: evaluating 2010),Rows used
+1. Fit every candidate setting,"label months Oct 2003 - Dec 2008 (1,871 rows)"
+2. Choose each model's setting (lowest WAPE),2009 (290 rows)
+3. Refit the chosen settings,"Oct 2003 - Dec 2009 (2,161 rows)"
+4. Score one-month-ahead forecasts,2010 (288 rows)

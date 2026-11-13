@@ -1,0 +1,9 @@
+Method,beats last month,(all 3 seeds),beats 12-mo avg,beats same month LY,lowest of all 8,median yearly gain vs last month
+Linear Regression,14,n/a,13,13,9,+28.8%
+Random Forest,14,14,12,11,4,+26.7%
+Decision Tree,14,n/a,6,9,0,+15.4%
+Gradient-Boosted Trees,12,12,8,10,0,+21.1%
+12-month average,12,n/a,-,11,0,+21.2%
+same month last year,8,n/a,3,-,1,+10.3%
+GLR (Poisson),5,n/a,0,5,0,-10.1%
+same as last month,-,-,2,6,0,-
