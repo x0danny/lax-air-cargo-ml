@@ -19,9 +19,17 @@ spark-submit --master yarn lax_models_submit.py --input t100/lax_rows.parquet --
 
 | | Lab cluster | Databricks (03e) |
 |---|---|---|
-| Spark | 3.5.6 (ODH 2.2.1) | 4.2.0 |
+| Platform | Oracle Cloud Hadoop/Spark cluster (ODH 2.2.1) | Databricks Free Edition, Serverless |
+| Nodes | 1 master/login node + **3 YARN worker nodes** | Not shown by Databricks Serverless |
+| Master/login node | Oracle VM.Standard.E4.Flex: 3 OCPUs = 6 vCPUs (AMD EPYC 7J13), 32 GB RAM, Oracle Linux 8.10 | - |
+| Worker nodes | 3 (CPU / memory per worker: to be added from `yarn node -status`) | - |
+| HDFS storage | 390.2 GB total, 356.8 GB free (Nov 14, 2026) | - (Unity Catalog Volume) |
+| Spark | 3.5.6 (Scala 2.12.18) | 4.2.0 |
+| Hadoop | 3.4.1 | - |
+| Java | 1.8.0_471 | - |
 | Python | 3.6.8 | 3.12 |
 | Mode | spark-submit, YARN, HDFS input | Notebook, Serverless |
+| Spark executors (from `run.log`) | Dynamic allocation; 1 core + 1 GB per executor; YARN max 25,600 MB per container | - |
 | Fit seconds (6,441 rows) | LR 6.9, GLR 8.1, DT 3.0, RF 3.4 / 3.1 / 3.0, GBT 22.3 / 20.2 / 19.5 | LR 13.8, GLR 15.5, DT 4.8, RF 5.9, GBT 47.7 |
 | Total | **2.4 min** (fit + score only) | 15-30 min (also ran CV / TVS and permutation importance) |
 
