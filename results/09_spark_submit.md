@@ -22,7 +22,7 @@ spark-submit --master yarn lax_models_submit.py --input t100/lax_rows.parquet --
 | Platform | Oracle Cloud Hadoop/Spark cluster (ODH 2.2.1) | Databricks Free Edition, Serverless |
 | Nodes | 1 master/login node + **3 YARN worker nodes** | Not shown by Databricks Serverless |
 | Master/login node | Oracle VM.Standard.E4.Flex: 3 OCPUs = 6 vCPUs (AMD EPYC 7J13), 32 GB RAM, Oracle Linux 8.10 | - |
-| Worker nodes | 3 (CPU / memory per worker: to be added from `yarn node -status`) | - |
+| Worker nodes (YARN capacity) | 3 workers x 4 vcores + 25,600 MB each = **12 vcores, 75 GB total** for Spark jobs (checked on one worker with `yarn node -status`; the other two assumed the same) | - |
 | HDFS storage | 390.2 GB total, 356.8 GB free (Nov 14, 2026) | - (Unity Catalog Volume) |
 | Spark | 3.5.6 (Scala 2.12.18) | 4.2.0 |
 | Hadoop | 3.4.1 | - |
