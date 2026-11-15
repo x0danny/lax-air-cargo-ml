@@ -40,6 +40,7 @@ Databricks Volume /Volumes/workspace/default/t100_raw/
    |  03_models_national   5 models on all U.S. routes (appendix result + prepares t100_model_prepped)
    |  03e_lax_only_models  ** MAIN: 5 models trained on 6,441 UPS+FedEx LAX route-months **
    |                       + CrossValidator, TrainValidationSplit, permutation importance on the LAX RF
+   |  03f_seasonal_baseline  seasonal naive baseline vs RF on 03e's saved predictions (no training)
    |  06_form41_cost       Form 41 cost per airborne hour -> estimated $/lb, unused capacity
    |  08_lax_sdf_walkthrough  ** UPS LAX -> SDF month by month **
    |  09_export_lax_rows   exports the 7,268 LAX rows -> data/lax_rows.parquet
@@ -138,6 +139,7 @@ FedEx 2025 and the 12-month average wins all-LAX 2026 and UPS 2026. See [`result
 | 2 | `02_features_labels` | `t100_route_month`, `t100_model_rows` (1,160,994 rows, all splits), `t100_baseline_scores` |
 | 3 | `03_models_national` | `t100_model_prepped` (needed by every notebook after this), national results |
 | 4 | `03e_lax_only_models` | **main results**: `t100_lax_rows`, `t100_lax_predictions`, `t100_lax_model_scores`, plus CV/TVS (Step 6) and permutation importance (Step 7) on the LAX RF (15-30 min) |
+| 4b | `03f_seasonal_baseline` | seasonal baseline vs RF (`t100_lax_seasonal_scores`); reads 03e's tables, no training, a few minutes |
 | 5 | `06_form41_cost` | cost tables; needs the Form 41 files (see `data/README.md`) |
 | 6 | `08_lax_sdf_walkthrough` | SDF month table + chart (no training) |
 | 7 | `09_export_lax_rows` | `lax_rows.parquet` for the cluster |

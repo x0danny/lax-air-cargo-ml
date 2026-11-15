@@ -132,3 +132,11 @@ SDF's error will differ from the all-LAX error because the routes differ. What m
 
 - Rolling backtest across 2010-2023: DONE Nov 7 on Databricks (notebook 10, `results/rolling_backtest.md`). Not done: monthly retraining, other routes' populations.
 - Network-wide training of all 5 models for the LAX design = not run, not planned.
+
+## Seasonal baseline (notebook 03f, added Nov 14)
+
+| Say | Don't say |
+|---|---|
+| "RF also beat a seasonally adjusted naive baseline in 2025 (0.1038 vs 0.1268) and 2024; in Jan-Jun 2026 they tied within RF's seed range. Added after review." | "RF's edge isn't seasonality." (Permutation still says it relies on seasonal clues.) |
+| "Copying last year's monthly change was not enough to match RF in 2024-2025." | "RF beats every seasonal method." |
+| "The seasonal rule may have copied the 2024 USPS ramp-up as if it were a season (hypothesis)." | Switching the main rule to `seasonal_add` for UPS after seeing results. |

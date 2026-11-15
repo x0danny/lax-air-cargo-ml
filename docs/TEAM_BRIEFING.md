@@ -114,6 +114,9 @@ not an untouched test. That's why the 2010-2023 backtest was run.
 - RF and GBT: 3 seeds, each scored, then scores averaged. All 3 RF seeds beat last month in 2025.
 - 2026 H1: RF is 21.4% better than last month but only ~3.9% better than the 12-month average. Always name the baseline.
 - Permutation importance: month of year and same-month-last-year matter most. Seasonality is *plausible*, not proven.
+- **Seasonal baseline (notebook 03f, added Nov 14 after review):** "last month x last year's change for that month."
+  RF beat it in 2025 (0.1038 vs 0.1268; the seasonal rule was also worse than last month) and 2024; tie in Jan-Jun 2026
+  (0.0832 vs 0.0836). Answers "isn't RF just learning the calendar?" Details: `results/03f_seasonal_baseline.md`.
 
 ### Year-by-year backtest 2010-2023 (notebook 10)
 
@@ -207,7 +210,7 @@ Drive) with `hdfs dfs -put` and screenshot `hdfs dfs -du -h`. No code changes ne
 1. The question, and why it matters on the UPS LAX ramp
 2. Data: BTS T-100, 2.58 GB, **data URL slide** (`data/README.md`)
 3. Pipeline: PySpark data engineering on 2.58 GB (Databricks 01-03e) -> export -> spark-submit on YARN/HDFS (models)
-4. Target, time split, baselines ("same as last month" is the bar)
+4. Target, time split, baselines ("same as last month" is the bar) + one line on the seasonal baseline (03f)
 5. Main results (RF, best baseline, 2-3 other rows; full table in the paper) + "lowest WAPE, not best on every measure"
 6. What the RF relies on (permutation importance)
 7. Does it hold across years? `figures/04_rolling_backtest_wape_by_year.png`

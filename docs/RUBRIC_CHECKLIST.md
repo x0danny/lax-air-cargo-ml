@@ -17,6 +17,7 @@ For Edward and Soliman (paper + slides). "Where" points to what to cite or scree
 | H/W and S/W specs | Done | `results/09_spark_submit.md` specs table. Databricks Serverless doesn't expose node type / worker count. |
 | spark-submit on the lab cluster (YARN, HDFS) | Done Nov 7 | `spark_submit/`, `scripts/lax_models_submit.py` |
 | Year-by-year backtest 2010-2023 (extra validation) | Done Nov 7 on Databricks (notebook 10) | `results/rolling_backtest.md`, `rolling_backtest/`, `figures/04_rolling_backtest_wape_by_year.png` |
+| Seasonal baseline check (extra validation) | Done Nov 14 on Databricks (notebook 03f) | `results/03f_seasonal_baseline.md`, `run_exports/03f_seasonal_baseline.txt`. RF 0.1038 vs seasonal rule 0.1268 (2025); tie in 2026 H1 |
 | GitHub: markdown, ipynb, data directions | Done | this repo (`notebooks/*.ipynb`, `README.md`, `data/README.md`) |
 | Raw data shareable for a rerun | Done Nov 9 | Team's exact files on Google Drive (link in `README.md` and `data/README.md`); setup steps in `README.md` |
 | Notebook outputs saved | Done Nov 9 | `run_exports/` (every main notebook; see `run_exports/README.md`) |
@@ -45,7 +46,7 @@ Team briefing with the full plan, paper outline and slide order: [`TEAM_BRIEFING
 1. Question + why it matters (UPS LAX ramp)
 2. Data: BTS T-100, 2.58 GB, URL slide
 3. Pipeline: Databricks 01-03e -> 09 export -> spark-submit on YARN/HDFS
-4. Target + time split + baselines ("same as last month" is the bar)
+4. Target + time split + baselines ("same as last month" is the bar). **Add one line (Nov 14):** "RF also beat a seasonally adjusted baseline in 2025 (0.1038 vs 0.1268); in Jan-Jun 2026 they tied. Added after review." (`results/03f_seasonal_baseline.md`)
 5. Main results table (03e) + "lowest WAPE, not best on every measure"
 6. Which clues the LAX RF relies on: 03e permutation importance (seasonal clues hurt most when shuffled; a plausible explanation, not a full account)
 6b. Does it hold across years? Year-by-year backtest 2010-2023 (chart 04): RF beat last month 14/14; LR as good or better overall (lowest in 9 of 14 years); RF lowest 2020-2023
